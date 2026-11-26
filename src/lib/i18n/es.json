@@ -507,13 +507,15 @@
       "sendAnother": "Enviar otro mensaje",
       "successTitle": "¡Mensaje enviado!",
       "successDescription": "Gracias por escribirnos. Te enviaremos un plan de acción en menos de 24 horas.",
-      "submitError": "Ha ocurrido un error al enviar el mensaje. Inténtalo de nuevo."
+      "submitError": "Ha ocurrido un error al enviar el mensaje. Inténtalo de nuevo.",
+      "bookedDescription": "Listo: tu llamada quedó agendada y te enviamos la invitación de Google Meet a tu correo.",
+      "slotTaken": "Esa hora acaba de ocuparse. Elige otra en el calendario de arriba."
     },
     "altHeading": "Cuéntanos tu desafío",
     "altSubheading": "Completa estas preguntas guiadas y te enviaremos un plan de acción en menos de 24 horas.",
     "scheduler": {
       "heading": "Reserva una llamada gratuita de estrategia",
-      "subheading": "¿Prefieres avanzar más rápido? Selecciona directamente el día y la hora para una videollamada de 20 minutos con nuestro equipo estratégico.",
+      "subheading": "¿Prefieres avanzar más rápido? Elige un horario libre para una videollamada de 1 hora con nuestro equipo estratégico.",
       "weekdays": [
         "L",
         "M",
@@ -528,12 +530,13 @@
       "timeZoneLabel": "Hora de Colombia (COT)",
       "availableTitle": "Horarios disponibles",
       "timeLabel": "Hora de la videollamada",
-      "timeHint": "Elige una hora entre las 09:00 y las 17:00",
-      "timeRangeError": "Selecciona una hora entre las 09:00 y las 17:00",
+      "loadingSlots": "Buscando horarios disponibles…",
+      "noSlotsMonth": "No quedan horarios libres este mes. Prueba el siguiente.",
+      "slotsError": "No pudimos consultar la agenda en este momento. Elige un horario y te lo confirmamos por correo.",
       "callTitle": "Sesión de diagnóstico",
-      "callDetail": "20 minutos, gratuita, Google Meet",
+      "callDetail": "1 hora, gratuita, Google Meet",
       "confirm": "Confirmar videollamada",
-      "footnote": "Al confirmar, completa tus datos en el formulario de abajo y te enviamos la invitación de Google Meet por correo."
+      "footnote": "Al confirmar, completa tus datos en el formulario de abajo: agendamos la llamada y te llega la invitación de Google Meet a tu correo."
     }
   },
   "onboarding": {

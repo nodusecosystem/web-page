@@ -1,98 +1,30 @@
 'use client'
 
-import { CalendarDays, ChevronLeft, ChevronRight, Video } from 'lucide-react'
-import { useEffect, useState, type ChangeEvent } from 'react'
+import { CalendarDays, ChevronLeft, ChevronRight, Loader2, Video } from 'lucide-react'
+import { useEffect, useState, useTransition } from 'react'
 import { Button } from '@/components/ui/Button'
-import { Input } from '@/components/ui/Input'
 import { trackLead } from '@/lib/analytics'
+import { getBookingSlots } from '@/lib/booking-actions'
+import {
+  BOOKING_TIME_ZONE,
+  dayKey,
+  fallbackSlots,
+  groupByDay,
+  monthRange,
+  timeOf,
+  todayInColombia,
+} from '@/lib/booking-slots'
 import { useBookingStore } from '@/lib/booking-store'
 import { cn } from '@/lib/cn'
 
-const MIN_HOUR = 9
-const MAX_HOUR = 17
-const MIN_TIME = '09:00'
-const MAX_TIME = '17:00'
-const WEEKEND_DAYS = [0, 6]
-const DAYS_TO_SEARCH = 14
+// Agendador: pide al CRM (vía Server Action) las franjas libres del mes y solo
+// deja elegir esas. Si el CRM no responde, ofrece los días hábiles de 09:00 a
+// 17:00 y avisa de que la hora se confirmará por correo.
 
-const startOfDay = (date: Date): Date =>
-  new Date(date.getFullYear(), date.getMonth(), date.getDate())
+/** Meses navegables hacia delante (el CRM acepta reservas hasta 60 días). */
+const MONTHS_AHEAD = 2
 
-const toTimeValue = (hour: number): string => `${String(hour).padStart(2, '0')}:00`
-
-const isSelectable = (date: Date, today: Date): boolean =>
-  date.getTime() >= today.getTime() && !WEEKEND_DAYS.includes(date.getDay())
-
-function getMonthDays(year: number, month: number, today: Date): { day: number; disabled: boolean }[] {
-  const daysInMonth = new Date(year, month + 1, 0).getDate()
-
-  return Array.from({ length: daysInMonth }, (_, index) => {
-    const day = index + 1
-    return { day, disabled: !isSelectable(new Date(year, month, day), today) }
-  })
-}
-
-function getFirstAvailableDay(year: number, month: number, today: Date): number | null {
-  const daysInMonth = new Date(year, month + 1, 0).getDate()
-
-  for (let day = 1; day <= daysInMonth; day++) {
-    if (isSelectable(new Date(year, month, day), today)) return day
-  }
-
-  return null
-}
-
-type CalendarState = {
-  today: Date
-  year: number
-  month: number
-  selectedDay: number
-  time: string
-}
-
-function createCalendarState(now: Date): CalendarState {
-  const today = startOfDay(now)
-  const nextHour = Math.min(Math.max(now.getHours() + 1, MIN_HOUR), MAX_HOUR)
-
-  if (isSelectable(today, today) && now.getHours() + 1 <= MAX_HOUR) {
-    return {
-      today,
-      year: today.getFullYear(),
-      month: today.getMonth(),
-      selectedDay: today.getDate(),
-      time: toTimeValue(nextHour),
-    }
-  }
-
-  for (let offset = 1; offset <= DAYS_TO_SEARCH; offset++) {
-    const candidate = new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset)
-
-    if (isSelectable(candidate, today)) {
-      return {
-        today,
-        year: candidate.getFullYear(),
-        month: candidate.getMonth(),
-        selectedDay: candidate.getDate(),
-        time: MIN_TIME,
-      }
-    }
-  }
-
-  return {
-    today,
-    year: today.getFullYear(),
-    month: today.getMonth(),
-    selectedDay: today.getDate(),
-    time: MIN_TIME,
-  }
-}
-
-const isSameState = (current: CalendarState, next: CalendarState): boolean =>
-  current.today.getTime() === next.today.getTime() &&
-  current.year === next.year &&
-  current.month === next.month &&
-  current.selectedDay === next.selectedDay &&
-  current.time === next.time
+type MonthSlots = { fallback: boolean; byDay: Record<string, string[]> }
 
 type BookingCalendarStrings = {
   weekdays: string[]
@@ -101,8 +33,9 @@ type BookingCalendarStrings = {
   timeZoneLabel: string
   availableTitle: string
   timeLabel: string
-  timeHint: string
-  timeRangeError: string
+  loadingSlots: string
+  noSlotsMonth: string
+  slotsError: string
   callTitle: string
   callDetail: string
   confirm: string
@@ -114,59 +47,93 @@ type BookingCalendarProps = {
   today: string
 }
 
+const monthIndex = (year: number, month: number) => year * 12 + month
+
 export function BookingCalendar({ strings, locale, today }: Readonly<BookingCalendarProps>) {
   const setBooking = useBookingStore((state) => state.setBooking)
-  const [calendar, setCalendar] = useState<CalendarState>(() => createCalendarState(new Date(today)))
-  const [timeError, setTimeError] = useState<string | undefined>(undefined)
+  // `today` llega del servidor (la página se prerenderiza en el build): al
+  // montar se corrige con la fecha real del navegador.
+  const [initial, setInitial] = useState(() => todayInColombia(new Date(today)))
+  const [view, setView] = useState({ year: initial.year, month: initial.month })
+  const [months, setMonths] = useState<Record<string, MonthSlots>>({})
+  const [selectedKey, setSelectedKey] = useState<string | null>(null)
+  const [selectedStart, setSelectedStart] = useState<string | null>(null)
+  const [, startTransition] = useTransition()
 
   useEffect(() => {
-    const now = new Date()
+    const now = todayInColombia(new Date())
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setCalendar((previous) => {
-      const next = createCalendarState(now)
-      return isSameState(previous, next) ? previous : next
-    })
+    setInitial((previous) =>
+      previous.year === now.year && previous.month === now.month ? previous : now,
+    )
+    setView((previous) =>
+      monthIndex(previous.year, previous.month) < monthIndex(now.year, now.month)
+        ? { year: now.year, month: now.month }
+        : previous,
+    )
   }, [])
 
-  const monthLabel = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(
-    new Date(calendar.year, calendar.month, 1),
-  )
-  const selectedLabel = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }).format(
-    new Date(calendar.year, calendar.month, calendar.selectedDay),
-  )
+  const monthId = `${view.year}-${view.month}`
+  const current = months[monthId]
 
-  const firstWeekday = (new Date(calendar.year, calendar.month, 1).getDay() + 6) % 7
-  const days = getMonthDays(calendar.year, calendar.month, calendar.today)
-  const viewMonth = new Date(calendar.year, calendar.month, 1)
-  const currentMonth = new Date(calendar.today.getFullYear(), calendar.today.getMonth(), 1)
-  const canGoPrevious = viewMonth.getTime() > currentMonth.getTime()
-
-  const changeMonth = (offset: number) => {
-    setCalendar((previous) => {
-      const target = new Date(previous.year, previous.month + offset, 1)
-      const day = getFirstAvailableDay(target.getFullYear(), target.getMonth(), previous.today)
-
-      if (day === null) return previous
-
-      return { ...previous, year: target.getFullYear(), month: target.getMonth(), selectedDay: day }
+  useEffect(() => {
+    if (current) return
+    let active = true
+    const { year, month } = view
+    const { from, to } = monthRange(year, month)
+    startTransition(async () => {
+      const result = await getBookingSlots(from, to)
+      if (!active) return
+      const slots = result.ok ? result.slots : fallbackSlots(year, month, new Date())
+      setMonths((previous) => ({
+        ...previous,
+        [`${year}-${month}`]: { fallback: !result.ok, byDay: groupByDay(slots) },
+      }))
     })
-  }
+    return () => {
+      active = false
+    }
+  }, [current, view])
 
-  const handleTimeChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const { value } = event.target
-    setCalendar((previous) => ({ ...previous, time: value }))
-    if (timeError) setTimeError(undefined)
+  const byDay = current?.byDay ?? {}
+  const availableKeys = Object.keys(byDay).sort()
+  const activeKey = selectedKey && byDay[selectedKey] ? selectedKey : (availableKeys[0] ?? null)
+  const daySlots = activeKey ? byDay[activeKey] : []
+  const activeStart =
+    selectedStart && daySlots.includes(selectedStart) ? selectedStart : (daySlots[0] ?? null)
+
+  const monthLabel = new Intl.DateTimeFormat(locale, {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(Date.UTC(view.year, view.month, 1))
+  const dayLabel = (instant: string) =>
+    new Intl.DateTimeFormat(locale, {
+      day: 'numeric',
+      month: 'long',
+      timeZone: BOOKING_TIME_ZONE,
+    }).format(new Date(instant))
+
+  const daysInMonth = new Date(Date.UTC(view.year, view.month + 1, 0)).getUTCDate()
+  const firstWeekday = (new Date(Date.UTC(view.year, view.month, 1)).getUTCDay() + 6) % 7
+  const offset = monthIndex(view.year, view.month) - monthIndex(initial.year, initial.month)
+
+  const changeMonth = (step: number) => {
+    const target = new Date(Date.UTC(view.year, view.month + step, 1))
+    setView({ year: target.getUTCFullYear(), month: target.getUTCMonth() })
+    setSelectedKey(null)
+    setSelectedStart(null)
   }
 
   const handleConfirm = () => {
-    if (calendar.time < MIN_TIME || calendar.time > MAX_TIME) {
-      setTimeError(strings.timeRangeError)
-      return
-    }
-    setBooking({ day: calendar.selectedDay, time: calendar.time, label: selectedLabel })
+    if (!activeStart) return
+    setBooking({ start: activeStart, label: dayLabel(activeStart), time: timeOf(activeStart) })
     trackLead('call')
     document.getElementById('contacto')?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
   }
+
+  const navButton =
+    'inline-flex h-9 w-9 items-center justify-center rounded-full border border-dark/10 text-dark/40 transition-colors hover:border-teal-light hover:text-teal-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-light disabled:cursor-default disabled:opacity-40 disabled:hover:border-dark/10 disabled:hover:text-dark/40'
 
   return (
     <div className="mx-auto mt-12 max-w-4xl overflow-hidden rounded-3xl border border-dark/10 bg-white shadow-lg">
@@ -181,49 +148,59 @@ export function BookingCalendar({ strings, locale, today }: Readonly<BookingCale
               <button
                 type="button"
                 aria-label={strings.previousMonthLabel}
-                disabled={!canGoPrevious}
+                disabled={offset <= 0}
                 onClick={() => changeMonth(-1)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-dark/10 text-dark/40 transition-colors hover:border-teal-light hover:text-teal-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-light disabled:cursor-default disabled:opacity-40 disabled:hover:border-dark/10 disabled:hover:text-dark/40"
+                className={navButton}
               >
                 <ChevronLeft aria-hidden className="h-4 w-4" />
               </button>
               <button
                 type="button"
                 aria-label={strings.nextMonthLabel}
+                disabled={offset >= MONTHS_AHEAD}
                 onClick={() => changeMonth(1)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-dark/10 text-dark/40 transition-colors hover:border-teal-light hover:text-teal-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-light"
+                className={navButton}
               >
                 <ChevronRight aria-hidden className="h-4 w-4" />
               </button>
             </div>
           </div>
 
-          <div className="mt-6 grid grid-cols-7 gap-2">
-            {strings.weekdays.map((weekday) => (
-              <span key={weekday} className="text-center text-xs font-semibold text-dark/60">
+          <div className="mt-6 grid grid-cols-7 gap-2" aria-busy={!current}>
+            {strings.weekdays.map((weekday, index) => (
+              <span key={`${weekday}-${index}`} className="text-center text-xs font-semibold text-dark/60">
                 {weekday}
               </span>
             ))}
             {Array.from({ length: firstWeekday }, (_, index) => (
               <span key={`blank-${index}`} aria-hidden className="h-10" />
             ))}
-            {days.map(({ day, disabled }) => (
-              <button
-                key={day}
-                type="button"
-                disabled={disabled}
-                aria-pressed={day === calendar.selectedDay}
-                onClick={() => setCalendar((previous) => ({ ...previous, selectedDay: day }))}
-                className={cn(
-                  'flex h-10 items-center justify-center rounded-lg text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-light',
-                  day === calendar.selectedDay && 'bg-teal-light font-bold text-dark',
-                  disabled && 'text-dark/20 line-through',
-                  !disabled && day !== calendar.selectedDay && 'text-dark/70 hover:bg-teal-light/10',
-                )}
-              >
-                {day}
-              </button>
-            ))}
+            {Array.from({ length: daysInMonth }, (_, index) => {
+              const day = index + 1
+              const key = dayKey(view.year, view.month, day)
+              const disabled = !byDay[key]
+              const selected = key === activeKey
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  disabled={disabled}
+                  aria-pressed={selected}
+                  onClick={() => {
+                    setSelectedKey(key)
+                    setSelectedStart(null)
+                  }}
+                  className={cn(
+                    'flex h-10 items-center justify-center rounded-lg text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-light',
+                    selected && 'bg-teal-light font-bold text-dark',
+                    disabled && 'text-dark/20 line-through',
+                    !disabled && !selected && 'text-dark/70 hover:bg-teal-light/10',
+                  )}
+                >
+                  {day}
+                </button>
+              )
+            })}
           </div>
           <p className="mt-4 text-xs text-dark/60">{strings.timeZoneLabel}</p>
         </div>
@@ -231,21 +208,52 @@ export function BookingCalendar({ strings, locale, today }: Readonly<BookingCale
         <div className="flex flex-col gap-6 p-6 sm:p-8">
           <div>
             <p className="text-sm font-semibold text-dark/70">{strings.availableTitle}</p>
-            <p className="font-sans mt-1 text-lg font-bold">{selectedLabel}</p>
+            <p className="font-sans mt-1 text-lg font-bold">
+              {activeStart ? dayLabel(activeStart) : '—'}
+            </p>
           </div>
-          <Input
-            id="booking-time"
-            type="time"
-            label={strings.timeLabel}
-            hint={strings.timeHint}
-            min={MIN_TIME}
-            max={MAX_TIME}
-            step={3600}
-            value={calendar.time}
-            onChange={handleTimeChange}
-            error={timeError}
-            className="appearance-auto"
-          />
+
+          <div className="flex flex-col gap-2">
+            <p id="booking-time-label" className="text-sm font-semibold text-dark">
+              {strings.timeLabel}
+            </p>
+            {current ? null : (
+              <p className="flex items-center gap-2 text-sm text-dark/60" role="status">
+                <Loader2 aria-hidden className="h-4 w-4 animate-spin motion-reduce:animate-none" />
+                {strings.loadingSlots}
+              </p>
+            )}
+            {current && availableKeys.length === 0 ? (
+              <p className="text-sm text-dark/60" role="status">
+                {strings.noSlotsMonth}
+              </p>
+            ) : null}
+            {daySlots.length > 0 ? (
+              <div role="group" aria-labelledby="booking-time-label" className="grid grid-cols-4 gap-2">
+                {daySlots.map((slot) => {
+                  const selected = slot === activeStart
+                  return (
+                    <button
+                      key={slot}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => setSelectedStart(slot)}
+                      className={cn(
+                        'h-10 rounded-lg border text-sm font-medium tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-light',
+                        selected
+                          ? 'border-teal-light bg-teal-light font-bold text-dark'
+                          : 'border-dark/10 text-dark/70 hover:border-teal-light hover:bg-teal-light/10',
+                      )}
+                    >
+                      {timeOf(slot)}
+                    </button>
+                  )
+                })}
+              </div>
+            ) : null}
+            {current?.fallback ? <p className="text-xs text-dark/60">{strings.slotsError}</p> : null}
+          </div>
+
           <div className="rounded-xl border border-teal-light/40 bg-teal-light/20 p-4">
             <p className="text-sm font-semibold text-dark">{strings.callTitle}</p>
             <p className="mt-1 text-sm text-dark/80">
@@ -253,7 +261,13 @@ export function BookingCalendar({ strings, locale, today }: Readonly<BookingCale
               {strings.callDetail}
             </p>
           </div>
-          <Button type="button" size="lg" className="w-full" onClick={handleConfirm}>
+          <Button
+            type="button"
+            size="lg"
+            className="w-full"
+            onClick={handleConfirm}
+            disabled={!activeStart}
+          >
             {strings.confirm}
           </Button>
         </div>

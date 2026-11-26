@@ -508,13 +508,15 @@
       "sendAnother": "Send another message",
       "successTitle": "Message sent!",
       "successDescription": "Thanks for reaching out. We'll send you an action plan within 24 hours.",
-      "submitError": "Something went wrong while sending your message. Please try again."
+      "submitError": "Something went wrong while sending your message. Please try again.",
+      "bookedDescription": "Done: your call is booked and we've emailed you the Google Meet invite.",
+      "slotTaken": "That time was just taken. Please pick another one in the calendar above."
     },
     "altHeading": "Tell us about your challenge",
     "altSubheading": "Complete these guided questions and we'll send you an action plan within 24 hours.",
     "scheduler": {
       "heading": "Book a free strategy call",
-      "subheading": "Prefer to move faster? Pick a day and time directly for a 20-minute video call with our strategy team.",
+      "subheading": "Prefer to move faster? Pick a free slot for a 1-hour video call with our strategy team.",
       "weekdays": [
         "M",
         "T",
@@ -529,12 +531,13 @@
       "timeZoneLabel": "Colombia time (COT)",
       "availableTitle": "Available slots",
       "timeLabel": "Video call time",
-      "timeHint": "Pick a time between 09:00 and 17:00",
-      "timeRangeError": "Select a time between 09:00 and 17:00",
+      "loadingSlots": "Looking for available times…",
+      "noSlotsMonth": "No free times left this month. Try the next one.",
+      "slotsError": "We couldn't check the calendar right now. Pick a time and we'll confirm it by email.",
       "callTitle": "Diagnostic session",
-      "callDetail": "20 minutes, free, Google Meet",
+      "callDetail": "1 hour, free, Google Meet",
       "confirm": "Confirm video call",
-      "footnote": "Once you confirm, fill in your details in the form below and we'll email you the Google Meet invite."
+      "footnote": "Once you confirm, fill in your details in the form below: we'll book the call and email you the Google Meet invite."
     }
   },
   "onboarding": {

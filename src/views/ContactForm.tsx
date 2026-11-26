@@ -24,6 +24,7 @@ import { Input } from '@/components/ui/Input'
 import { Section } from '@/components/ui/Section'
 import { Textarea } from '@/components/ui/Textarea'
 import { WhatsAppIcon } from '@/components/ui/social-icons'
+import { bookCall } from '@/lib/booking-actions'
 import { useBookingStore } from '@/lib/booking-store'
 import { cn } from '@/lib/cn'
 import { EMPTY_CONTACT_FORM } from '@/lib/constants/contact'
@@ -80,6 +81,8 @@ type ContactFormStrings = {
   sendAnother: string
   successTitle: string
   successDescription: string
+  bookedDescription: string
+  slotTaken: string
   submitError: string
 }
 
@@ -104,6 +107,11 @@ export function ContactForm({
   const [errors, setErrors] = useState<ContactFormErrors>({})
   const [status, setStatus] = useState<FormStatus>('idle')
   const booking = useBookingStore((state) => state.booking)
+  const clearBooking = useBookingStore((state) => state.clearBooking)
+  // La reunión quedó creada en el CRM (el lead recibe la invitación de Google).
+  const [booked, setBooked] = useState(false)
+  // La franja se ocupó mientras llenaba el formulario: hay que elegir otra.
+  const [slotTaken, setSlotTaken] = useState(false)
 
   const handleChange =
     (field: Exclude<keyof ContactFormData, 'consent'>) =>
@@ -136,6 +144,29 @@ export function ContactForm({
     const challengeLabel =
       strings.challengeOptions.find((option) => option.value === formData.challenge)?.label ?? ''
 
+    // Con hora elegida, primero se agenda en el CRM: si la franja se ocupó, se
+    // pide otra; si el CRM no la agenda por otro motivo, sigue por correo.
+    let callBooked = false
+    if (booking) {
+      const outcome = await bookCall({
+        start: booking.start,
+        name: formData.name,
+        email: formData.email,
+        website: formData.website,
+        challenge: challengeLabel,
+        message: formData.message,
+        locale,
+      }).catch(() => ({ status: 'failed' as const }))
+      if (outcome.status === 'taken') {
+        clearBooking()
+        setSlotTaken(true)
+        setStatus('idle')
+        document.getElementById('agendar')?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
+        return
+      }
+      callBooked = outcome.status === 'booked'
+    }
+
     try {
       await sendContactEmail({
         name: formData.name,
@@ -147,18 +178,26 @@ export function ContactForm({
         bookingTime: booking?.time ?? '',
         locale,
       })
-      setStatus('success')
-      trackLead('form', { booked_call: booking ? 'yes' : 'no' })
     } catch (error) {
       console.error('EmailJS send failed:', error)
-      setStatus('error')
+      // Si la llamada ya quedó agendada, el equipo está avisado por el CRM.
+      if (!callBooked) {
+        setStatus('error')
+        return
+      }
     }
+    setBooked(callBooked)
+    if (booking) clearBooking()
+    setStatus('success')
+    trackLead('form', { booked_call: booking ? 'yes' : 'no' })
   }
 
   const resetForm = () => {
     setFormData(EMPTY_CONTACT_FORM)
     setErrors({})
     setStatus('idle')
+    setBooked(false)
+    setSlotTaken(false)
   }
 
   const isSubmitting = status === 'submitting'
@@ -245,7 +284,9 @@ export function ContactForm({
                 <div className="flex flex-col items-center gap-4 py-12 text-center">
                   <CheckCircle2 aria-hidden className="h-14 w-14 text-teal-light" />
                   <h3 className="font-display text-2xl font-bold">{strings.successTitle}</h3>
-                  <p className="max-w-md text-dark/60">{strings.successDescription}</p>
+                  <p className="max-w-md text-dark/60">
+                    {booked ? strings.bookedDescription : strings.successDescription}
+                  </p>
                   <Button type="button" variant="ghost" onClick={resetForm}>
                     {strings.sendAnother}
                   </Button>
@@ -356,6 +397,12 @@ export function ContactForm({
                       </p>
                     ) : null}
                   </div>
+                  {slotTaken && !booking ? (
+                    <p role="alert" className="flex items-center gap-2 text-sm text-red-600">
+                      <AlertCircle aria-hidden className="h-4 w-4 shrink-0" />
+                      {strings.slotTaken}
+                    </p>
+                  ) : null}
                   {status === 'error' ? (
                     <p role="alert" className="flex items-center gap-2 text-sm text-red-600">
                       <AlertCircle aria-hidden className="h-4 w-4 shrink-0" />

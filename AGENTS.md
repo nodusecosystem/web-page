@@ -29,7 +29,7 @@ Web bilingüe (es/en) del growth partner de marketing y estrategia digital **NOD
 
 - **Next.js 16.x** (App Router, Turbopack) — leer `node_modules/next/dist/docs/` antes de tocar APIs de Next. Hay cambios breaking respecto a versiones anteriores.
 - React 19, TypeScript 5 (strict), Tailwind CSS v4 (CSS-first, sin `tailwind.config.ts`).
-- `lucide-react` (iconos), `gsap` (efectos reactbits), `ogl` (WebGL), `zustand` (booking store), `@emailjs/browser` (envío del formulario), `clsx` + `tailwind-merge` (utility `cn`).
+- `lucide-react` (iconos), `gsap` (efectos reactbits), `ogl` (WebGL), `zustand` (booking store), `@emailjs/browser` (envío del formulario; con hora elegida, antes se reserva en el CRM), `clsx` + `tailwind-merge` (utility `cn`).
 - **i18n sin librerías**: diccionarios en `src/lib/i18n/{es,en}.json`, lectura con `lang()` de `next/root-params` y redirección por `Accept-Language` en `src/proxy.ts`.
 - Vitest + React Testing Library + jest-dom.
 
@@ -60,6 +60,8 @@ src/
 │   ├── llms.ts              # llms.txt y llms-full.txt
 │   ├── legal.ts             # Rutas + metadata de las páginas legales
 │   ├── fonts.ts             # Modica + Century Gothic (next/font/local), compartidas por layout y global-not-found
+│   ├── booking-actions.ts   # 'use server': franjas libres y reserva contra el CRM (/api/web/agenda/*, WEB_BOOKING_SECRET)
+│   ├── booking-slots.ts     # Franjas en hora de Colombia (UTC-5 fijo) y respaldo si el CRM no responde
 │   └── cn.ts, format.ts (format, localePath), types.ts, validation.ts, emailjs.ts, booking-store.ts, use-mobile.ts,
 │                            # use-reduced-motion.ts, use-presence.ts (montaje durante la salida CSS)
 ├── proxy.ts                 # Redirección a /es o /en
