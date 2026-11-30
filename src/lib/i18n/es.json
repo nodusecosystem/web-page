@@ -1063,9 +1063,8 @@
           "blocks": [
             {
               "items": [
-                "Solicitudes de contacto y reservas que no se convierten en clientes: hasta 24 meses desde el último contacto, para dar continuidad a la conversación, salvo que antes pidas su eliminación.",
+                "Solicitudes de contacto, reservas de llamada y conversaciones de WhatsApp: mientras sean necesarias para atenderte o hasta que pidas su eliminación.",
                 "Datos de clientes y del onboarding: mientras dure la relación contractual y, después, durante los plazos que exigen las normas contables, fiscales y comerciales (hasta 10 años para los documentos contables, según el artículo 28 de la Ley 962 de 2005).",
-                "Conversaciones de WhatsApp: mientras sean necesarias para atenderte o hasta que pidas su eliminación.",
                 "Datos de Google Analytics: durante el plazo de conservación configurado en Google Analytics, como máximo 14 meses.",
                 "Registros técnicos del servidor: durante el tiempo limitado que fija el proveedor de alojamiento con fines de seguridad."
               ]

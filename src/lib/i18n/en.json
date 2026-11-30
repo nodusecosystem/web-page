@@ -1064,9 +1064,8 @@
           "blocks": [
             {
               "items": [
-                "Contact requests and bookings that do not become clients: up to 24 months from the last contact, to continue the conversation, unless you ask us to delete them sooner.",
+                "Contact requests, call bookings and WhatsApp conversations: for as long as needed to serve you or until you ask us to delete them.",
                 "Client and onboarding data: for the duration of the contract and, afterwards, for the periods required by accounting, tax and commercial rules (up to 10 years for accounting records, under article 28 of Colombian Law 962 of 2005).",
-                "WhatsApp conversations: for as long as needed to serve you or until you ask us to delete them.",
                 "Google Analytics data: for the retention period configured in Google Analytics, up to 14 months.",
                 "Server technical logs: for the limited period set by the hosting provider for security purposes."
               ]
