@@ -878,39 +878,334 @@
   "legal": {
     "notice": {
       "title": "Aviso legal",
-      "description": "Información legal de NODUS ECOSYSTEM: titularidad del sitio, condiciones de uso y responsabilidades.",
-      "lastUpdated": "Última actualización: documento en preparación.",
+      "description": "Información legal de NODUS ECOSYSTEM: titular del sitio, condiciones de uso, propiedad intelectual, responsabilidad y ley aplicable.",
+      "lastUpdated": "Última actualización: {date}",
       "sections": [
         {
-          "heading": "Documento en preparación",
-          "paragraphs": [
-            "Este documento está siendo redactado y se publicará en los próximos días. Mientras tanto, si tienes cualquier duda legal, escríbenos a través del formulario de contacto."
+          "heading": "1. Titular del sitio web",
+          "blocks": [
+            "Este sitio web, accesible en {site} (en adelante, «el Sitio»), es operado por NODUS ECOSYSTEM (en adelante, «NODUS»), growth partner de marketing y estrategia digital con domicilio en Colombia. Datos de contacto:",
+            {
+              "items": [
+                "Correo electrónico: {email}",
+                "Teléfono y WhatsApp: {phone}",
+                "Horario de atención: lunes a viernes, de 9:00 a 18:00 (hora de Colombia)"
+              ]
+            },
+            "Este aviso se publica en cumplimiento de la Ley 527 de 1999 (comercio electrónico) y la Ley 1480 de 2011 (Estatuto del Consumidor)."
+          ]
+        },
+        {
+          "heading": "2. Objeto y aceptación",
+          "blocks": [
+            "Este aviso regula el acceso y el uso del Sitio, cuya finalidad es informar sobre los servicios de NODUS (pauta digital, desarrollo web, automatización con IA, CRM, SEO y contenido) y facilitar el contacto y la agenda de llamadas de diagnóstico.",
+            "Al navegar por el Sitio aceptas estas condiciones. Si no estás de acuerdo, debes abstenerte de usarlo. La contratación de cualquier servicio se rige por la propuesta comercial o el contrato que firmen las partes, que prevalece sobre este aviso."
+          ]
+        },
+        {
+          "heading": "3. Condiciones de uso",
+          "blocks": [
+            "Te comprometes a usar el Sitio de forma lícita, de buena fe y conforme a este aviso. En particular, no está permitido:",
+            {
+              "items": [
+                "Enviar información falsa, datos de terceros sin su autorización o solicitudes con fines fraudulentos a través del formulario o del agendador.",
+                "Introducir virus o código malicioso, o realizar acciones que dañen, sobrecarguen o impidan el funcionamiento normal del Sitio.",
+                "Intentar acceder a áreas restringidas, a los sistemas de NODUS o a datos de terceros.",
+                "Extraer o reutilizar de forma masiva los contenidos del Sitio con fines comerciales sin autorización.",
+                "Usar el Sitio o sus canales de contacto para enviar publicidad no solicitada (spam)."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "4. Información sobre los servicios",
+          "blocks": [
+            "Los contenidos del Sitio describen los servicios de forma general y orientativa. Los ejemplos, resultados y casos mencionados no constituyen una garantía: el rendimiento de cada proyecto depende del mercado, la inversión, el producto y otros factores ajenos a NODUS.",
+            "El alcance, los entregables, los plazos y el precio de cada servicio se definen en la propuesta o el contrato correspondiente. La llamada de diagnóstico es gratuita y no genera ninguna obligación de contratar."
+          ]
+        },
+        {
+          "heading": "5. Propiedad intelectual e industrial",
+          "blocks": [
+            "La marca NODUS ECOSYSTEM, el logotipo, el diseño, el código, los textos, los gráficos y demás contenidos del Sitio son propiedad de NODUS o de sus licenciantes, y están protegidos por la Decisión Andina 351 de 1993, la Decisión Andina 486 de 2000, la Ley 23 de 1982 y demás normas aplicables.",
+            "Puedes consultar el Sitio y compartir enlaces a él para uso personal y no comercial. Cualquier reproducción, distribución, transformación o comunicación pública de sus contenidos requiere autorización previa y por escrito de NODUS. Las marcas y logotipos de terceros que aparecen en el Sitio (por ejemplo, las herramientas tecnológicas que usamos) pertenecen a sus respectivos titulares."
+          ]
+        },
+        {
+          "heading": "6. Enlaces a sitios de terceros",
+          "blocks": [
+            "El Sitio incluye enlaces a servicios y sitios de terceros, como WhatsApp, LinkedIn, Instagram, Facebook o Google Meet. NODUS no controla esos sitios ni responde por sus contenidos, su disponibilidad o sus políticas de privacidad, que te recomendamos revisar."
+          ]
+        },
+        {
+          "heading": "7. Responsabilidad",
+          "blocks": [
+            "NODUS procura que la información del Sitio sea correcta y esté actualizada, pero puede contener errores u omisiones y modificarse sin previo aviso. El Sitio se ofrece «tal cual» y «según disponibilidad»: no garantizamos que funcione de forma ininterrumpida ni libre de errores.",
+            "En la máxima medida permitida por la ley, NODUS no responde por daños derivados del uso del Sitio, de interrupciones técnicas, de la actuación de terceros o de decisiones adoptadas únicamente con base en sus contenidos. Nada en este aviso limita los derechos que la ley reconoce de forma irrenunciable al usuario o al consumidor."
+          ]
+        },
+        {
+          "heading": "8. Protección de datos y cookies",
+          "blocks": [
+            "El tratamiento de los datos personales que nos facilitas a través del Sitio se rige por la Política de privacidad, y el uso de cookies y tecnologías similares, por la Política de cookies. Ambas forman parte de este aviso y están enlazadas en el pie de página."
+          ]
+        },
+        {
+          "heading": "9. Modificaciones",
+          "blocks": [
+            "NODUS puede modificar este aviso para reflejar cambios legales, técnicos u operativos. La versión vigente es la publicada en esta página, con su fecha de actualización."
+          ]
+        },
+        {
+          "heading": "10. Ley aplicable y jurisdicción",
+          "blocks": [
+            "Este aviso se rige por las leyes de la República de Colombia. Cualquier controversia se someterá a los jueces competentes de Colombia, sin perjuicio de las normas de protección al consumidor que resulten aplicables según tu país de residencia."
+          ]
+        },
+        {
+          "heading": "11. Contacto",
+          "blocks": [
+            "Para cualquier consulta sobre este aviso, escríbenos a {email}."
           ]
         }
       ]
     },
     "privacy": {
       "title": "Política de privacidad",
-      "description": "Cómo tratamos tus datos personales en NODUS ECOSYSTEM: finalidad, base legal, conservación y derechos.",
-      "lastUpdated": "Última actualización: documento en preparación.",
+      "description": "Cómo trata NODUS ECOSYSTEM tus datos personales: qué datos recogemos, para qué, con quién los compartimos, cuánto tiempo los conservamos y cómo ejercer tus derechos.",
+      "lastUpdated": "Última actualización: {date}",
       "sections": [
         {
-          "heading": "Documento en preparación",
-          "paragraphs": [
-            "Este documento está siendo redactado y se publicará en los próximos días. Mientras tanto, si tienes cualquier duda sobre el tratamiento de tus datos, escríbenos a través del formulario de contacto."
+          "heading": "1. Responsable del tratamiento",
+          "blocks": [
+            "El responsable del tratamiento de los datos personales recogidos en este sitio web (en adelante, «el Sitio») es NODUS ECOSYSTEM (en adelante, «NODUS»), con domicilio en Colombia. Canal de contacto para asuntos de privacidad y protección de datos: {email}.",
+            "Esta política se expide en cumplimiento de la Ley Estatutaria 1581 de 2012, el Decreto 1377 de 2013 y el Decreto 1074 de 2015 (Decreto Único Reglamentario del Sector Comercio, Industria y Turismo). La sección 12 explica cómo la aplicamos a visitantes de otros países.",
+            "Esta política cubre únicamente el Sitio. El tratamiento de datos dentro de la plataforma Nodus CRM se rige por su propia política, publicada en {crmPrivacy}."
+          ]
+        },
+        {
+          "heading": "2. Definiciones",
+          "blocks": [
+            {
+              "items": [
+                "Titular: persona natural cuyos datos personales son objeto de tratamiento.",
+                "Dato personal: cualquier información vinculada o que pueda asociarse a una persona natural determinada o determinable.",
+                "Dato sensible: dato que afecta la intimidad del titular o cuyo uso indebido puede generar discriminación (salud, origen racial o étnico, convicciones religiosas u orientación sexual, entre otros). NODUS no solicita datos sensibles a través del Sitio.",
+                "Tratamiento: cualquier operación sobre datos personales, como la recolección, el almacenamiento, el uso, la circulación o la supresión.",
+                "Responsable del tratamiento: quien decide sobre la base de datos y las finalidades del tratamiento.",
+                "Encargado del tratamiento: quien trata datos personales por cuenta del responsable.",
+                "Autorización: consentimiento previo, expreso e informado del titular para el tratamiento de sus datos.",
+                "Transmisión y transferencia internacional: envío de datos personales fuera de Colombia, a un encargado (transmisión) o a otro responsable (transferencia)."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "3. Datos que recogemos",
+          "blocks": [
+            "Solo recogemos los datos que nos facilitas directamente y los estrictamente necesarios para atenderte:",
+            {
+              "items": [
+                "Formulario de contacto: nombre y correo electrónico y, de forma opcional, el sitio web de tu empresa, tu principal reto y un mensaje.",
+                "Agenda de llamadas: si eliges una fecha y una hora, además de los datos del formulario registramos la franja reservada para crear la videollamada.",
+                "WhatsApp: si nos escribes desde el botón del Sitio, recibimos tu número de teléfono, tu nombre de perfil y el contenido de la conversación.",
+                "Formulario de onboarding (solo clientes): los datos de tu empresa y de contacto que nos facilitas al iniciar un servicio contratado, como tu marca, tu web, tus canales y tu equipo.",
+                "Datos de navegación: solo si aceptas las cookies analíticas, Google Analytics recoge información sobre tu visita (páginas vistas, duración, dispositivo, navegador, ubicación aproximada y origen del tráfico) asociada a un identificador seudónimo. Más detalle en la Política de cookies."
+              ]
+            },
+            "No solicitamos datos sensibles ni datos de menores de edad. Si nos facilitas datos de terceros (por ejemplo, de tu equipo en el onboarding), declaras que cuentas con su autorización para hacerlo."
+          ]
+        },
+        {
+          "heading": "4. Finalidades del tratamiento",
+          "blocks": [
+            {
+              "items": [
+                "Responder a tus solicitudes de información, preparar el diagnóstico y enviarte la propuesta comercial que nos pidas.",
+                "Agendar, confirmar y gestionar la videollamada de diagnóstico, incluidos el envío de la invitación y los recordatorios.",
+                "Atender las conversaciones que inicies por WhatsApp o por correo electrónico.",
+                "Prestar los servicios contratados: con los datos del onboarding configuramos tu marca, tu web, tus campañas y tus automatizaciones.",
+                "Medir y mejorar el Sitio con estadísticas agregadas de uso, solo si aceptas las cookies analíticas.",
+                "Cumplir obligaciones legales, contables y fiscales, y atender requerimientos de autoridades competentes."
+              ]
+            },
+            "No vendemos ni cedemos tus datos, no los usamos para enviarte publicidad sin tu autorización previa y no tomamos decisiones automatizadas que produzcan efectos jurídicos sobre ti."
+          ]
+        },
+        {
+          "heading": "5. Autorización",
+          "blocks": [
+            "Al marcar la casilla de aceptación del formulario de contacto otorgas tu autorización previa, expresa e informada para que tratemos tus datos conforme a esta política. Si nos escribes por WhatsApp o por correo electrónico, la autorización se entiende otorgada mediante esa conducta inequívoca, conforme al Decreto 1377 de 2013. Las cookies analíticas solo se activan si las aceptas en el aviso de cookies.",
+            "Los datos del onboarding se tratan, además, para ejecutar el contrato de prestación de servicios suscrito con NODUS.",
+            "Puedes revocar la autorización en cualquier momento (sección 10), sin efectos retroactivos y siempre que no exista un deber legal o contractual de conservar los datos."
+          ]
+        },
+        {
+          "heading": "6. Encargados del tratamiento y transferencias internacionales",
+          "blocks": [
+            "Para operar el Sitio nos apoyamos en proveedores tecnológicos que actúan como encargados del tratamiento, sujetos a obligaciones de confidencialidad y seguridad, y que solo tratan los datos según nuestras instrucciones:",
+            {
+              "items": [
+                "Vercel: alojamiento del Sitio y registros técnicos del servidor.",
+                "EmailJS: envío a nuestro correo de los mensajes del formulario de contacto.",
+                "Google: Google Analytics (solo con tu consentimiento) y Google Calendar y Google Meet para crear la videollamada y enviar la invitación.",
+                "Nodus CRM, nuestra plataforma interna alojada en Supabase y Vercel: registro de las reservas de llamada y seguimiento comercial.",
+                "n8n: herramienta de automatización con la que recibimos y organizamos los formularios de onboarding.",
+                "WhatsApp (Meta Platforms): canal de mensajería si decides escribirnos por WhatsApp. Meta trata esos datos también conforme a sus propias políticas."
+              ]
+            },
+            "Algunos de estos proveedores tienen servidores en Estados Unidos u otros países, por lo que puede haber transmisión o transferencia internacional de datos. Al aceptar esta política autorizas ese envío; exigimos a nuestros proveedores un nivel adecuado de protección conforme al artículo 26 de la Ley 1581 de 2012.",
+            "Solo compartimos datos con autoridades cuando una ley o una orden judicial o administrativa lo exige."
+          ]
+        },
+        {
+          "heading": "7. Conservación de los datos",
+          "blocks": [
+            {
+              "items": [
+                "Solicitudes de contacto y reservas que no se convierten en clientes: hasta 24 meses desde el último contacto, para dar continuidad a la conversación, salvo que antes pidas su eliminación.",
+                "Datos de clientes y del onboarding: mientras dure la relación contractual y, después, durante los plazos que exigen las normas contables, fiscales y comerciales (hasta 10 años para los documentos contables, según el artículo 28 de la Ley 962 de 2005).",
+                "Conversaciones de WhatsApp: mientras sean necesarias para atenderte o hasta que pidas su eliminación.",
+                "Datos de Google Analytics: durante el plazo de conservación configurado en Google Analytics, como máximo 14 meses.",
+                "Registros técnicos del servidor: durante el tiempo limitado que fija el proveedor de alojamiento con fines de seguridad."
+              ]
+            },
+            "Cumplidos estos plazos, eliminamos los datos de forma segura o los anonimizamos de manera irreversible."
+          ]
+        },
+        {
+          "heading": "8. Seguridad",
+          "blocks": [
+            "Aplicamos medidas técnicas y organizativas razonables para proteger tus datos frente a pérdida, uso indebido o acceso no autorizado:",
+            {
+              "items": [
+                "Conexión cifrada (HTTPS/TLS) en todo el Sitio.",
+                "Las credenciales de las integraciones (CRM y automatizaciones) solo se usan en el servidor y nunca llegan al navegador.",
+                "Acceso a los datos restringido al equipo que los necesita para atenderte, bajo el principio de mínimo privilegio.",
+                "Proveedores de infraestructura con cifrado de los datos en reposo."
+              ]
+            },
+            "Ningún sistema es infalible. Si ocurre un incidente de seguridad que afecte tus datos, lo notificaremos a la Superintendencia de Industria y Comercio y, cuando corresponda, a los titulares afectados, conforme a la ley."
+          ]
+        },
+        {
+          "heading": "9. Tus derechos",
+          "blocks": [
+            "Conforme al artículo 8 de la Ley 1581 de 2012, como titular tienes derecho a:",
+            {
+              "items": [
+                "Conocer, actualizar y rectificar tus datos personales.",
+                "Solicitar prueba de la autorización otorgada, salvo cuando la ley exceptúe ese requisito.",
+                "Ser informado, previa solicitud, del uso que se ha dado a tus datos.",
+                "Presentar quejas ante la Superintendencia de Industria y Comercio (SIC) por infracciones a la ley.",
+                "Revocar la autorización y solicitar la supresión de tus datos cuando no exista un deber legal o contractual de conservarlos.",
+                "Acceder de forma gratuita a tus datos personales."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "10. Cómo ejercer tus derechos",
+          "blocks": [
+            "Escríbenos a {email} con el asunto «Protección de datos» e incluye tu nombre, tu identificación, un medio de contacto, la descripción clara de tu solicitud y, si aplica, los documentos que la sustenten. Verificaremos tu identidad antes de responder.",
+            {
+              "items": [
+                "Consultas: las respondemos en un máximo de 10 días hábiles desde su recepción. Si no es posible, te informaremos el motivo y la nueva fecha, que no superará 5 días hábiles adicionales.",
+                "Reclamos (corrección, actualización, supresión o revocatoria): los atendemos en un máximo de 15 días hábiles desde su recepción. Si no es posible, te informaremos el motivo y la nueva fecha, que no superará 8 días hábiles adicionales."
+              ]
+            },
+            "Si tu reclamo está incompleto, te pediremos que lo completes dentro de los 5 días siguientes a su recepción. Si pasan 2 meses sin que aportes la información requerida, entenderemos que desististe del reclamo.",
+            "Para eliminar tus datos o revocar la autorización, usa el asunto «Eliminación de datos» e indica el correo o el número de WhatsApp con el que nos contactaste. Antes de acudir a la Superintendencia de Industria y Comercio debes agotar este trámite ante NODUS (artículo 16 de la Ley 1581 de 2012)."
+          ]
+        },
+        {
+          "heading": "11. Menores de edad",
+          "blocks": [
+            "El Sitio y nuestros servicios están dirigidos a empresas y profesionales mayores de 18 años. No recogemos conscientemente datos de menores de edad; si detectamos que lo hemos hecho, los eliminaremos."
+          ]
+        },
+        {
+          "heading": "12. Visitantes de fuera de Colombia",
+          "blocks": [
+            "Atendemos empresas de Latinoamérica y Norteamérica. Si resides en otro país, como México, Estados Unidos o Canadá, la ley de tu país puede reconocerte derechos adicionales sobre tus datos personales (por ejemplo, los derechos ARCO en México o los derechos de acceso y eliminación de algunas leyes estatales de Estados Unidos). Puedes ejercerlos por el canal de la sección 10 y los atenderemos conforme a la norma aplicable.",
+            "NODUS no vende datos personales."
+          ]
+        },
+        {
+          "heading": "13. Cambios a esta política",
+          "blocks": [
+            "Podemos actualizar esta política para reflejar cambios legales, técnicos u operativos. La versión vigente es la publicada en esta página, con su fecha de actualización. Si el cambio es sustancial y tenemos tu correo, te lo comunicaremos."
+          ]
+        },
+        {
+          "heading": "14. Contacto y autoridad de control",
+          "blocks": [
+            "Responsable: NODUS ECOSYSTEM, Colombia. Correo para asuntos de privacidad, ejercicio de derechos y eliminación de datos: {email}. Teléfono y WhatsApp: {phone}.",
+            "Autoridad de control en Colombia: Superintendencia de Industria y Comercio (SIC), Carrera 13 n.º 27-00, Bogotá D.C., www.sic.gov.co, teléfono (601) 587 0000."
           ]
         }
       ]
     },
     "cookies": {
       "title": "Política de cookies",
-      "description": "Qué cookies y tecnologías similares utiliza el sitio de NODUS ECOSYSTEM y cómo puedes gestionarlas.",
-      "lastUpdated": "Última actualización: documento en preparación.",
+      "description": "Qué cookies y tecnologías similares usa el sitio de NODUS ECOSYSTEM, para qué sirven y cómo puedes aceptarlas, rechazarlas o retirar tu consentimiento.",
+      "lastUpdated": "Última actualización: {date}",
       "sections": [
         {
-          "heading": "Documento en preparación",
-          "paragraphs": [
-            "Este documento está siendo redactado y se publicará en los próximos días. Mientras tanto, si tienes cualquier duda sobre el uso de cookies, escríbenos a través del formulario de contacto."
+          "heading": "1. Qué son las cookies",
+          "blocks": [
+            "Las cookies son pequeños archivos que un sitio web guarda en tu navegador para recordar información sobre tu visita. Otras tecnologías, como el almacenamiento local del navegador (localStorage), cumplen una función parecida. En esta política llamamos «cookies» a todas ellas."
+          ]
+        },
+        {
+          "heading": "2. Cookies técnicas o necesarias",
+          "blocks": [
+            "Son imprescindibles para que el Sitio funcione y recuerde tus decisiones. No requieren tu consentimiento, no te identifican y no se comparten con terceros:",
+            {
+              "items": [
+                "nodus-cookie-consent (almacenamiento local, propia): guarda si aceptaste o rechazaste las cookies analíticas, para no volver a preguntarte. Se conserva hasta que la borres o cambies tu decisión.",
+                "nodus-onboarding-draft (almacenamiento local, propia; solo en el formulario de onboarding de clientes): guarda el borrador cuando pulsas «Guardar borrador», para que no pierdas lo escrito. Se elimina al enviar o descartar el formulario.",
+                "nodus-internal-traffic (almacenamiento local, propia; solo para el equipo de NODUS): marca las visitas internas para excluirlas de las estadísticas."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "3. Cookies analíticas (requieren tu consentimiento)",
+          "blocks": [
+            "Usamos Google Analytics 4, un servicio de Google, para conocer de forma agregada cómo se usa el Sitio (páginas visitadas, tiempo de navegación, dispositivo, origen del tráfico y ubicación aproximada) y mejorarlo. Solo se instalan si las aceptas:",
+            {
+              "items": [
+                "_ga (de terceros, Google): distingue a los visitantes con un identificador aleatorio. Duración: 2 años.",
+                "{gaCookie} (de terceros, Google): mantiene el estado de la sesión. Duración: 2 años."
+              ]
+            },
+            "Usamos el modo de consentimiento de Google (Consent Mode v2). Mientras no aceptes, o si rechazas, Google Analytics no instala cookies ni usa identificadores: solo puede recibir señales sin cookies (por ejemplo, que se vio una página), que Google usa para estimar estadísticas agregadas. Google Analytics no almacena tu dirección IP. Google puede tratar estos datos en Estados Unidos conforme a su política de privacidad (policies.google.com/privacy)."
+          ]
+        },
+        {
+          "heading": "4. Cookies publicitarias",
+          "blocks": [
+            "El Sitio no usa cookies publicitarias ni de remarketing, ni píxeles de seguimiento de redes sociales."
+          ]
+        },
+        {
+          "heading": "5. Servicios de terceros enlazados",
+          "blocks": [
+            "Si pulsas el botón de WhatsApp, los enlaces a nuestras redes sociales (LinkedIn, Instagram y Facebook) o el enlace de Google Meet, sales del Sitio y esos servicios pueden instalar sus propias cookies, que se rigen por sus políticas. Las tipografías del Sitio se sirven desde nuestro propio servidor, sin llamadas a servicios externos."
+          ]
+        },
+        {
+          "heading": "6. Cómo aceptar, rechazar o retirar tu consentimiento",
+          "blocks": [
+            "En tu primera visita te mostramos un aviso para aceptar o rechazar las cookies analíticas. Rechazar es tan sencillo como aceptar y no limita el uso del Sitio. Puedes cambiar tu decisión en cualquier momento con el botón «Preferencias de cookies» del pie de página.",
+            "También puedes bloquear o borrar las cookies y el almacenamiento local desde los ajustes de privacidad de tu navegador (Chrome, Safari, Firefox, Edge y otros), o instalar el complemento de inhabilitación de Google Analytics (tools.google.com/dlpage/gaoptout). Si bloqueas todas las cookies, el Sitio volverá a mostrarte el aviso en cada visita."
+          ]
+        },
+        {
+          "heading": "7. Cambios y contacto",
+          "blocks": [
+            "Actualizaremos esta política si cambian las cookies que usamos. Para cualquier duda, escríbenos a {email}. Puedes consultar cómo tratamos tus datos en la Política de privacidad."
           ]
         }
       ]

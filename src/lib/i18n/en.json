@@ -879,39 +879,334 @@
   "legal": {
     "notice": {
       "title": "Legal notice",
-      "description": "Legal information for NODUS ECOSYSTEM: site ownership, terms of use and responsibilities.",
-      "lastUpdated": "Last updated: document in preparation.",
+      "description": "Legal information for NODUS ECOSYSTEM: site owner, terms of use, intellectual property, liability and governing law.",
+      "lastUpdated": "Last updated: {date}",
       "sections": [
         {
-          "heading": "Document in preparation",
-          "paragraphs": [
-            "This document is being drafted and will be published shortly. In the meantime, if you have any legal question, write to us through the contact form."
+          "heading": "1. Website owner",
+          "blocks": [
+            "This website, available at {site} (the “Site”), is operated by NODUS ECOSYSTEM (“NODUS”), a digital marketing and strategy growth partner based in Colombia. Contact details:",
+            {
+              "items": [
+                "Email: {email}",
+                "Phone and WhatsApp: {phone}",
+                "Business hours: Monday to Friday, 9:00 a.m. to 6:00 p.m. (Colombia time)"
+              ]
+            },
+            "This notice is published in compliance with Colombian Law 527 of 1999 (e-commerce) and Law 1480 of 2011 (Consumer Protection Statute)."
+          ]
+        },
+        {
+          "heading": "2. Purpose and acceptance",
+          "blocks": [
+            "This notice governs access to and use of the Site, whose purpose is to present NODUS services (paid media, web development, AI automation, CRM, SEO and content) and to make it easy to contact us and book diagnostic calls.",
+            "By browsing the Site you accept these terms. If you do not agree, please do not use it. Any service engagement is governed by the commercial proposal or contract signed by the parties, which prevails over this notice."
+          ]
+        },
+        {
+          "heading": "3. Terms of use",
+          "blocks": [
+            "You agree to use the Site lawfully, in good faith and in accordance with this notice. In particular, you may not:",
+            {
+              "items": [
+                "Submit false information, third-party data without their permission or fraudulent requests through the form or the scheduler.",
+                "Introduce viruses or malicious code, or take any action that damages, overloads or disrupts the normal operation of the Site.",
+                "Attempt to access restricted areas, NODUS systems or third-party data.",
+                "Scrape or massively reuse the Site’s content for commercial purposes without permission.",
+                "Use the Site or its contact channels to send unsolicited advertising (spam)."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "4. Information about our services",
+          "blocks": [
+            "The Site describes our services in general, indicative terms. The examples, results and cases mentioned are not a guarantee: each project’s performance depends on the market, budget, product and other factors beyond NODUS’s control.",
+            "The scope, deliverables, timelines and price of each service are defined in the corresponding proposal or contract. The diagnostic call is free and carries no obligation to hire us."
+          ]
+        },
+        {
+          "heading": "5. Intellectual property",
+          "blocks": [
+            "The NODUS ECOSYSTEM brand, logo, design, code, copy, graphics and other Site content belong to NODUS or its licensors and are protected by Andean Community Decisions 351 of 1993 and 486 of 2000, Colombian Law 23 of 1982 and other applicable laws.",
+            "You may view the Site and share links to it for personal, non-commercial use. Any reproduction, distribution, modification or public communication of its content requires NODUS’s prior written permission. Third-party brands and logos shown on the Site (for example, the technology tools we use) belong to their respective owners."
+          ]
+        },
+        {
+          "heading": "6. Links to third-party sites",
+          "blocks": [
+            "The Site links to third-party services and sites such as WhatsApp, LinkedIn, Instagram, Facebook and Google Meet. NODUS does not control those sites and is not responsible for their content, availability or privacy policies, which we encourage you to review."
+          ]
+        },
+        {
+          "heading": "7. Liability",
+          "blocks": [
+            "NODUS strives to keep the information on the Site accurate and up to date, but it may contain errors or omissions and may change without notice. The Site is provided “as is” and “as available”: we do not guarantee uninterrupted or error-free operation.",
+            "To the fullest extent permitted by law, NODUS is not liable for damages arising from use of the Site, technical interruptions, third-party actions or decisions made solely on the basis of its content. Nothing in this notice limits any rights that the law grants to users or consumers and that cannot be waived."
+          ]
+        },
+        {
+          "heading": "8. Data protection and cookies",
+          "blocks": [
+            "The processing of the personal data you provide through the Site is governed by the Privacy policy, and the use of cookies and similar technologies by the Cookie policy. Both form part of this notice and are linked in the footer."
+          ]
+        },
+        {
+          "heading": "9. Changes",
+          "blocks": [
+            "NODUS may amend this notice to reflect legal, technical or operational changes. The version in force is the one published on this page, with its last-updated date."
+          ]
+        },
+        {
+          "heading": "10. Governing law and jurisdiction",
+          "blocks": [
+            "This notice is governed by the laws of the Republic of Colombia. Any dispute will be submitted to the competent courts of Colombia, without prejudice to any consumer protection rules that apply in your country of residence."
+          ]
+        },
+        {
+          "heading": "11. Contact",
+          "blocks": [
+            "For any question about this notice, email us at {email}."
           ]
         }
       ]
     },
     "privacy": {
       "title": "Privacy policy",
-      "description": "How we process your personal data at NODUS ECOSYSTEM: purpose, legal basis, retention and rights.",
-      "lastUpdated": "Last updated: document in preparation.",
+      "description": "How NODUS ECOSYSTEM handles your personal data: what we collect, why, who we share it with, how long we keep it and how to exercise your rights.",
+      "lastUpdated": "Last updated: {date}",
       "sections": [
         {
-          "heading": "Document in preparation",
-          "paragraphs": [
-            "This document is being drafted and will be published shortly. In the meantime, if you have any question about how we process your data, write to us through the contact form."
+          "heading": "1. Data controller",
+          "blocks": [
+            "The controller of the personal data collected on this website (the “Site”) is NODUS ECOSYSTEM (“NODUS”), based in Colombia. Contact for privacy and data protection matters: {email}.",
+            "This policy is issued under Colombian Statutory Law 1581 of 2012, Decree 1377 of 2013 and Decree 1074 of 2015 (Single Regulatory Decree of the Trade, Industry and Tourism Sector). Section 12 explains how we apply it to visitors from other countries.",
+            "This policy covers the Site only. Data processing within the Nodus CRM platform is governed by its own policy, published at {crmPrivacy}."
+          ]
+        },
+        {
+          "heading": "2. Definitions",
+          "blocks": [
+            {
+              "items": [
+                "Data subject: the individual whose personal data is processed.",
+                "Personal data: any information linked or that can be linked to an identified or identifiable individual.",
+                "Sensitive data: data that affects the data subject’s privacy or whose misuse could lead to discrimination (health, racial or ethnic origin, religious beliefs or sexual orientation, among others). NODUS does not request sensitive data through the Site.",
+                "Processing: any operation on personal data, such as collection, storage, use, sharing or deletion.",
+                "Controller: whoever decides on the database and the purposes of processing.",
+                "Processor: whoever processes personal data on the controller’s behalf.",
+                "Authorization: the data subject’s prior, express and informed consent to the processing of their data.",
+                "International transmission and transfer: sending personal data outside Colombia, either to a processor (transmission) or to another controller (transfer)."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "3. Data we collect",
+          "blocks": [
+            "We only collect the data you provide directly and that is strictly necessary to serve you:",
+            {
+              "items": [
+                "Contact form: your name and email and, optionally, your company website, your main challenge and a message.",
+                "Call scheduling: if you pick a date and time, we also record the booked slot, along with the form data, to create the video call.",
+                "WhatsApp: if you message us from the Site’s button, we receive your phone number, your profile name and the content of the conversation.",
+                "Onboarding form (clients only): the company and contact details you provide when starting a contracted service, such as your brand, website, channels and team.",
+                "Browsing data: only if you accept analytics cookies, Google Analytics collects information about your visit (pages viewed, duration, device, browser, approximate location and traffic source) linked to a pseudonymous identifier. See the Cookie policy for details."
+              ]
+            },
+            "We do not request sensitive data or data from minors. If you share third-party data with us (for example, about your team during onboarding), you confirm that you have their permission to do so."
+          ]
+        },
+        {
+          "heading": "4. Purposes of processing",
+          "blocks": [
+            {
+              "items": [
+                "Answering your requests, preparing the diagnosis and sending you any commercial proposal you ask for.",
+                "Scheduling, confirming and managing the diagnostic video call, including sending the invitation and reminders.",
+                "Handling the conversations you start via WhatsApp or email.",
+                "Delivering contracted services: we use onboarding data to set up your brand, website, campaigns and automations.",
+                "Measuring and improving the Site with aggregated usage statistics, only if you accept analytics cookies.",
+                "Complying with legal, accounting and tax obligations and responding to requests from competent authorities."
+              ]
+            },
+            "We do not sell or share your data, we do not use it to send you advertising without your prior authorization, and we do not make automated decisions that produce legal effects on you."
+          ]
+        },
+        {
+          "heading": "5. Authorization",
+          "blocks": [
+            "By ticking the consent box on the contact form, you give your prior, express and informed authorization for us to process your data under this policy. If you contact us via WhatsApp or email, authorization is given through that unequivocal conduct, as provided by Decree 1377 of 2013. Analytics cookies are only enabled if you accept them in the cookie banner.",
+            "Onboarding data is also processed to perform the service agreement signed with NODUS.",
+            "You may revoke your authorization at any time (section 10), without retroactive effect and provided there is no legal or contractual duty to keep the data."
+          ]
+        },
+        {
+          "heading": "6. Processors and international transfers",
+          "blocks": [
+            "To run the Site we rely on technology providers that act as processors, bound by confidentiality and security obligations, and that only process data according to our instructions:",
+            {
+              "items": [
+                "Vercel: Site hosting and server technical logs.",
+                "EmailJS: delivering contact form messages to our inbox.",
+                "Google: Google Analytics (only with your consent), and Google Calendar and Google Meet to create the video call and send the invitation.",
+                "Nodus CRM, our in-house platform hosted on Supabase and Vercel: recording call bookings and sales follow-up.",
+                "n8n: the automation tool we use to receive and organize onboarding forms.",
+                "WhatsApp (Meta Platforms): the messaging channel if you choose to write to us on WhatsApp. Meta also processes that data under its own policies."
+              ]
+            },
+            "Some of these providers have servers in the United States or other countries, so your data may be transmitted or transferred internationally. By accepting this policy you authorize that transfer; we require our providers to ensure an adequate level of protection in line with article 26 of Law 1581 of 2012.",
+            "We only share data with authorities when required by law or by a court or administrative order."
+          ]
+        },
+        {
+          "heading": "7. Data retention",
+          "blocks": [
+            {
+              "items": [
+                "Contact requests and bookings that do not become clients: up to 24 months from the last contact, to continue the conversation, unless you ask us to delete them sooner.",
+                "Client and onboarding data: for the duration of the contract and, afterwards, for the periods required by accounting, tax and commercial rules (up to 10 years for accounting records, under article 28 of Colombian Law 962 of 2005).",
+                "WhatsApp conversations: for as long as needed to serve you or until you ask us to delete them.",
+                "Google Analytics data: for the retention period configured in Google Analytics, up to 14 months.",
+                "Server technical logs: for the limited period set by the hosting provider for security purposes."
+              ]
+            },
+            "Once these periods end, we securely delete the data or irreversibly anonymize it."
+          ]
+        },
+        {
+          "heading": "8. Security",
+          "blocks": [
+            "We apply reasonable technical and organizational measures to protect your data against loss, misuse or unauthorized access:",
+            {
+              "items": [
+                "Encrypted connections (HTTPS/TLS) across the entire Site.",
+                "Integration credentials (CRM and automations) are used on the server only and never reach the browser.",
+                "Access to data is limited to the team members who need it to serve you, under the principle of least privilege.",
+                "Infrastructure providers that encrypt data at rest."
+              ]
+            },
+            "No system is infallible. If a security incident affects your data, we will notify Colombia’s Superintendence of Industry and Commerce and, where appropriate, the affected data subjects, as required by law."
+          ]
+        },
+        {
+          "heading": "9. Your rights",
+          "blocks": [
+            "Under article 8 of Law 1581 of 2012, as a data subject you have the right to:",
+            {
+              "items": [
+                "Access, update and correct your personal data.",
+                "Request proof of the authorization you gave, except where the law waives that requirement.",
+                "Be informed, upon request, of how your data has been used.",
+                "File complaints with the Superintendence of Industry and Commerce (SIC) for breaches of the law.",
+                "Revoke your authorization and request deletion of your data when there is no legal or contractual duty to keep it.",
+                "Access your personal data free of charge."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "10. How to exercise your rights",
+          "blocks": [
+            "Email us at {email} with the subject “Data protection” and include your name, your ID, a contact method, a clear description of your request and, where applicable, any supporting documents. We will verify your identity before replying.",
+            {
+              "items": [
+                "Inquiries: we answer within 10 business days of receipt. If that is not possible, we will tell you why and give you a new date, no more than 5 additional business days later.",
+                "Claims (correction, update, deletion or revocation): we handle them within 15 business days of receipt. If that is not possible, we will tell you why and give you a new date, no more than 8 additional business days later."
+              ]
+            },
+            "If your claim is incomplete, we will ask you to complete it within 5 days of receipt. If 2 months pass without you providing the requested information, we will consider the claim withdrawn.",
+            "To delete your data or revoke your authorization, use the subject “Data deletion” and include the email or WhatsApp number you contacted us from. Under article 16 of Law 1581 of 2012, you must complete this process with NODUS before filing a complaint with the Superintendence of Industry and Commerce."
+          ]
+        },
+        {
+          "heading": "11. Minors",
+          "blocks": [
+            "The Site and our services are aimed at businesses and professionals aged 18 or over. We do not knowingly collect data from minors; if we find that we have, we will delete it."
+          ]
+        },
+        {
+          "heading": "12. Visitors from outside Colombia",
+          "blocks": [
+            "We work with companies across Latin America and North America. If you live in another country, such as Mexico, the United States or Canada, local law may grant you additional rights over your personal data (for example, ARCO rights in Mexico or the access and deletion rights under some U.S. state laws). You can exercise them through the channel in section 10, and we will handle them under the applicable law.",
+            "NODUS does not sell personal data."
+          ]
+        },
+        {
+          "heading": "13. Changes to this policy",
+          "blocks": [
+            "We may update this policy to reflect legal, technical or operational changes. The version in force is the one published on this page, with its last-updated date. If a change is material and we have your email, we will let you know."
+          ]
+        },
+        {
+          "heading": "14. Contact and supervisory authority",
+          "blocks": [
+            "Controller: NODUS ECOSYSTEM, Colombia. Email for privacy matters, exercising your rights and data deletion: {email}. Phone and WhatsApp: {phone}.",
+            "Supervisory authority in Colombia: Superintendence of Industry and Commerce (SIC), Carrera 13 No. 27-00, Bogotá D.C., www.sic.gov.co, phone +57 601 587 0000."
           ]
         }
       ]
     },
     "cookies": {
       "title": "Cookie policy",
-      "description": "Which cookies and similar technologies the NODUS ECOSYSTEM site uses and how you can manage them.",
-      "lastUpdated": "Last updated: document in preparation.",
+      "description": "Which cookies and similar technologies the NODUS ECOSYSTEM website uses, what they are for and how you can accept, reject or withdraw your consent.",
+      "lastUpdated": "Last updated: {date}",
       "sections": [
         {
-          "heading": "Document in preparation",
-          "paragraphs": [
-            "This document is being drafted and will be published shortly. In the meantime, if you have any question about the use of cookies, write to us through the contact form."
+          "heading": "1. What cookies are",
+          "blocks": [
+            "Cookies are small files a website stores in your browser to remember information about your visit. Other technologies, such as the browser’s local storage (localStorage), serve a similar purpose. In this policy we call all of them “cookies”."
+          ]
+        },
+        {
+          "heading": "2. Technical or necessary cookies",
+          "blocks": [
+            "These are essential for the Site to work and remember your choices. They do not require your consent, do not identify you and are not shared with third parties:",
+            {
+              "items": [
+                "nodus-cookie-consent (local storage, first party): stores whether you accepted or rejected analytics cookies so we don’t ask again. It is kept until you clear it or change your choice.",
+                "nodus-onboarding-draft (local storage, first party; client onboarding form only): saves your draft when you click “Save draft” so you don’t lose your work. It is removed when you submit or discard the form.",
+                "nodus-internal-traffic (local storage, first party; NODUS team only): flags internal visits so they are excluded from statistics."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "3. Analytics cookies (require your consent)",
+          "blocks": [
+            "We use Google Analytics 4, a Google service, to understand in aggregate how the Site is used (pages visited, time on site, device, traffic source and approximate location) and to improve it. They are only set if you accept them:",
+            {
+              "items": [
+                "_ga (third party, Google): distinguishes visitors with a random identifier. Duration: 2 years.",
+                "{gaCookie} (third party, Google): keeps the session state. Duration: 2 years."
+              ]
+            },
+            "We use Google Consent Mode v2. Until you accept, or if you reject, Google Analytics sets no cookies and uses no identifiers: it can only receive cookieless signals (for example, that a page was viewed), which Google uses to estimate aggregated statistics. Google Analytics does not store your IP address. Google may process this data in the United States under its privacy policy (policies.google.com/privacy)."
+          ]
+        },
+        {
+          "heading": "4. Advertising cookies",
+          "blocks": [
+            "The Site does not use advertising or remarketing cookies, or social media tracking pixels."
+          ]
+        },
+        {
+          "heading": "5. Linked third-party services",
+          "blocks": [
+            "If you click the WhatsApp button, the links to our social profiles (LinkedIn, Instagram and Facebook) or the Google Meet link, you leave the Site and those services may set their own cookies, governed by their own policies. The Site’s fonts are served from our own server, with no calls to external services."
+          ]
+        },
+        {
+          "heading": "6. How to accept, reject or withdraw consent",
+          "blocks": [
+            "On your first visit we show a banner to accept or reject analytics cookies. Rejecting is as easy as accepting and does not limit your use of the Site. You can change your choice at any time with the “Cookie preferences” button in the footer.",
+            "You can also block or delete cookies and local storage from your browser’s privacy settings (Chrome, Safari, Firefox, Edge and others), or install the Google Analytics opt-out browser add-on (tools.google.com/dlpage/gaoptout). If you block all cookies, the Site will show you the banner on every visit."
+          ]
+        },
+        {
+          "heading": "7. Changes and contact",
+          "blocks": [
+            "We will update this policy if the cookies we use change. For any questions, email us at {email}. You can read how we handle your data in the Privacy policy."
           ]
         }
       ]

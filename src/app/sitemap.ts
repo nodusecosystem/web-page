@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { SERVICE_PAGE_IDS, servicePagePath } from '@/lib/constants/services'
 import { DEFAULT_LOCALE, LOCALES } from '@/lib/i18n/dictionaries'
+import { LEGAL_DOCUMENTS, LEGAL_UPDATED_AT } from '@/lib/constants/legal'
 import { absoluteUrl, samePath, type LocalizedPaths } from '@/lib/seo/metadata'
 
 type SitemapRoute = {
@@ -23,6 +24,12 @@ const PAGE_ROUTES: SitemapRoute[] = [
   })),
   { paths: samePath('/about'), lastModified: CONTENT_UPDATED_AT, changeFrequency: 'monthly', priority: 0.7 },
   { paths: samePath('/contact'), lastModified: CONTENT_UPDATED_AT, changeFrequency: 'monthly', priority: 0.8 },
+  ...Object.values(LEGAL_DOCUMENTS).map((path) => ({
+    paths: samePath(path),
+    lastModified: LEGAL_UPDATED_AT,
+    changeFrequency: 'yearly' as const,
+    priority: 0.3,
+  })),
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {

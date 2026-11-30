@@ -127,13 +127,13 @@ Utilities custom: `text-gradient-brand`, `bg-grid-pattern` y `glass-panel*` (def
 
 ## Contenido y datos — dónde editarlos
 
-- **Copy bilingüe:** `src/lib/i18n/es.json` y `src/lib/i18n/en.json`. Ambos comparten claves: si añades una, añádela en los dos. Metadata de cada página en `metadata.*` y documentos legales en `legal.*` (estructura `sections: [{ heading, paragraphs }]`).
+- **Copy bilingüe:** `src/lib/i18n/es.json` y `src/lib/i18n/en.json`. Ambos comparten claves: si añades una, añádela en los dos. Metadata de cada página en `metadata.*` y documentos legales en `legal.*` (estructura `sections: [{ heading, blocks }]`, donde cada bloque es un párrafo o `{ items: [...] }`; los datos de contacto van como `{email}`, `{phone}`, `{site}`, `{crmPrivacy}` y `{gaCookie}` y se rellenan desde las constantes con `fillLegalText`).
 - **Contacto y redes:** `src/lib/constants/site.ts` (email, teléfono, WhatsApp, RRSS).
 - **Formulario:** `src/lib/constants/contact.ts` + `src/lib/validation.ts` (los mensajes viven en el JSON).
 - **JSON-LD:** `src/lib/schema.ts`.
 - **Landings de servicio:** ids y slugs en `src/lib/constants/services.ts`; copy en `servicePages.items.<id>` de ambos JSON (meta, hero, definición citable, incluye, proceso, audiencia, FAQ, relacionados, CTA). Añadir una landing = id + slugs + copy en los dos JSON.
 - **Analítica y consentimiento:** GA4 en `src/components/analytics/GoogleAnalytics.tsx` (ID en `src/lib/constants/site.ts`), cargado con `next/script` (`afterInteractive`) solo en producción y con Consent Mode v2 (`denied` por defecto). Los leads se miden con `trackLead` (`src/lib/analytics.ts`): `generate_lead` (formulario), `whatsapp_click` (botón flotante y formulario) y `schedule_call` (agendador); márcalos como eventos clave en GA4. El banner `src/components/consent/CookieConsent.tsx` guarda la decisión en `localStorage` (clave y helpers en `src/lib/consent.ts`); el botón «Preferencias de cookies» del footer permite revocarla. Textos en `cookieConsent.*` de los JSON.
-- **Páginas legales:** rutas y metadata en `src/lib/legal.ts`; hoy se sirven con `noindex` y con un contenido provisional hasta que se peguen los documentos definitivos.
+- **Páginas legales:** rutas, metadata y fecha de versión (`LEGAL_UPDATED_AT`, se muestra en la página y va al sitemap: actualízala al cambiar el texto) en `src/lib/legal.ts`. Son indexables, emiten `WebPage` + `BreadcrumbList` y aparecen en sitemap y `llms.txt`. Base legal: Ley 1581 de 2012 y Decreto 1377 de 2013 (Colombia); si cambian los datos que recoge la web (formulario, proveedores, cookies), actualiza la política de privacidad y la de cookies.
 
 Para cambiar copias, casos o datos de contacto: **editar los JSON/constants**, nunca el código de las vistas.
 
@@ -141,7 +141,7 @@ Para cambiar copias, casos o datos de contacto: **editar los JSON/constants**, n
 
 - **Toda metadata de página pasa por `buildPageMetadata`** (`src/lib/seo/metadata.ts`): Next fusiona `openGraph`/`twitter` de forma superficial, así que una página que defina `openGraph` a mano pierde la imagen, el locale y el site_name del layout. La factory genera canonical, `hreflang` (es, en, `x-default`, con slugs traducidos), OG completo (`es_LA`/`en_US`) y Twitter. Verificación de GSC/Bing por env (`GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`).
 - JSON-LD: un `@graph` por página con `ProfessionalService` (`/#organization`), `WebSite` (`/#website`), `WebPage`/`AboutPage`/`ContactPage`/`CollectionPage`, `BreadcrumbList` y `Service` por landing (CRM/ARM añade `DefinedTerm` y `SoftwareApplication`). `FAQSection` emite su propio `FAQPage`. Renderizar siempre con `<JsonLd>`.
-- `src/app/sitemap.ts` (home, services, 6 landings, about, contact × 2 idiomas, `lastModified` fijo en `CONTENT_UPDATED_AT`: actualízalo al cambiar contenido) y `src/app/robots.ts` (permite explícitamente los bots de IA de búsqueda y entrenamiento; no bloquea páginas `noindex` como `/onboarding`, porque el crawler tiene que poder leer esa etiqueta); las páginas legales quedan fuera del sitemap y llevan `noindex`.
+- `src/app/sitemap.ts` (home, services, 6 landings, about, contact y las 3 legales × 2 idiomas, `lastModified` fijo en `CONTENT_UPDATED_AT` y `LEGAL_UPDATED_AT`: actualízalos al cambiar contenido) y `src/app/robots.ts` (permite explícitamente los bots de IA de búsqueda y entrenamiento; no bloquea páginas `noindex` como `/onboarding`, porque el crawler tiene que poder leer esa etiqueta).
 - GEO: `/llms.txt` (índice) y `/llms-full.txt` (contenido completo de las landings y FAQ) se generan desde los JSON en `src/lib/llms.ts`.
 - El selector de idioma (Header) y `LanguageLinks` (footer, enlaces rastreables) usan `alternateLocalePath`, que traduce el slug de las landings.
 - HTML semántico estricto: `<main>` único, **un solo `h1` por página** (incluidas `/services`, 404 y error), `<section>` con `id` para anclas, `aria-label` en navs, skip-link al inicio del `<main>`.

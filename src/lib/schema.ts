@@ -15,6 +15,7 @@ import {
 } from '@/lib/constants/site'
 import { SERVICE_PAGE_IDS, servicePagePath, type ServicePageId } from '@/lib/constants/services'
 import type { Dictionary, Locale } from '@/lib/i18n/dictionaries'
+import { LEGAL_DOCUMENTS, type LegalDocumentKey } from '@/lib/constants/legal'
 import { buildBreadcrumbs, navLabel, type Breadcrumb } from '@/lib/seo/breadcrumbs'
 import { absoluteUrl } from '@/lib/seo/metadata'
 
@@ -197,6 +198,22 @@ export function staticPageSchema(dict: Dictionary, locale: Locale, key: StaticPa
       name: title,
       description,
       breadcrumbs: buildBreadcrumbs(dict, [{ name: navLabel(dict, path), path }]),
+    }),
+  ])
+}
+
+export function legalPageSchema(dict: Dictionary, locale: Locale, key: LegalDocumentKey) {
+  const path = LEGAL_DOCUMENTS[key]
+  const { title, description } = dict.legal[key]
+
+  return graph([
+    ...baseNodes(dict, locale),
+    ...webPageNodes({
+      locale,
+      path,
+      name: title,
+      description,
+      breadcrumbs: buildBreadcrumbs(dict, [{ name: title, path }]),
     }),
   ])
 }

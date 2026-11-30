@@ -1,6 +1,7 @@
 import en from '@/lib/i18n/en.json'
 import es from '@/lib/i18n/es.json'
 import { SERVICE_PAGE_IDS, servicePagePath } from '@/lib/constants/services'
+import { LEGAL_DOCUMENT_KEYS, LEGAL_DOCUMENTS } from '@/lib/constants/legal'
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
@@ -145,6 +146,10 @@ export function buildLlmsTxt(): string {
     `- [Full content / Contenido completo](${SITE_URL}/llms-full.txt)`,
     `- [Sitemap](${SITE_URL}/sitemap.xml)`,
     `- [Versión en español](${SITE_URL}/es) · [English version](${SITE_URL}/en)`,
+    ...LEGAL_DOCUMENT_KEYS.map(
+      (key) =>
+        `- [${es.legal[key].title}](${SITE_URL}/es${LEGAL_DOCUMENTS[key]}) · [${en.legal[key].title}](${SITE_URL}/en${LEGAL_DOCUMENTS[key]})`,
+    ),
     '',
   ].join('\n')
 }

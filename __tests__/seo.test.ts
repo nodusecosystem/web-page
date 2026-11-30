@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import robots, { AI_CRAWLERS } from '@/app/robots'
 import sitemap from '@/app/sitemap'
+import { LEGAL_DOCUMENT_KEYS, LEGAL_UPDATED_AT } from '@/lib/constants/legal'
 import { GET as getLlmsFull } from '@/app/llms-full.txt/route'
 import {
   SERVICE_PAGE_IDS,
@@ -93,11 +94,17 @@ describe('sitemap.xml', () => {
         en: `${SITE_URL}/en/services/${SERVICE_SLUGS[id].en}`,
       })
     }
-    expect(entries).toHaveLength((4 + SERVICE_PAGE_IDS.length) * 2)
+    expect(entries).toHaveLength((4 + SERVICE_PAGE_IDS.length + LEGAL_DOCUMENT_KEYS.length) * 2)
   })
 
-  it('uses a fixed content date instead of the build time', () => {
-    expect(new Set(entries.map((entry) => entry.lastModified))).toEqual(new Set(['2026-11-11']))
+  it('uses fixed content dates instead of the build time', () => {
+    expect(new Set(entries.map((entry) => entry.lastModified))).toEqual(
+      new Set(['2026-11-11', LEGAL_UPDATED_AT]),
+    )
+  })
+
+  it('lists the legal pages as indexable', () => {
+    expect(entries.map((entry) => entry.url)).toContain(`${SITE_URL}/es/politica-de-privacidad`)
   })
 })
 

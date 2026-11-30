@@ -43,10 +43,11 @@ describe('llms.txt', () => {
     expect(content).toContain('https://www.linkedin.com/company/nodusecosystem')
   })
 
-  it('does not link the noindex legal pages', () => {
-    expect(content).not.toContain('/aviso-legal')
-    expect(content).not.toContain('/politica-de-privacidad')
-    expect(content).not.toContain('/politica-de-cookies')
+  it('links the legal pages in both languages', () => {
+    for (const path of ['/aviso-legal', '/politica-de-privacidad', '/politica-de-cookies']) {
+      expect(content).toContain(`/es${path}`)
+      expect(content).toContain(`/en${path}`)
+    }
   })
 
   it('serves markdown from the route handler', async () => {
