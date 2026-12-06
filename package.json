@@ -12,6 +12,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "@emailjs/browser": "^4.4.1",
     "@gsap/react": "^2.1.2",
     "clsx": "^2.1.1",

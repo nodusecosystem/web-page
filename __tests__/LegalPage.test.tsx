@@ -17,7 +17,7 @@ describe('LegalPage', () => {
     const sections: readonly LegalSection[] = legalDocument.sections
 
     expect(screen.getByRole('heading', { level: 1, name: legalDocument.title })).toBeInTheDocument()
-    expect(screen.getByText('Última actualización: 30 de noviembre de 2026')).toBeInTheDocument()
+    expect(screen.getByText('Última actualización: 6 de diciembre de 2026')).toBeInTheDocument()
 
     for (const section of sections) {
       expect(screen.getByRole('heading', { level: 2, name: section.heading })).toBeInTheDocument()

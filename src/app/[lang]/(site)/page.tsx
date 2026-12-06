@@ -5,6 +5,7 @@ import { buildWhatsAppLink } from '@/lib/constants/site'
 import { getDictionary, getLocale } from '@/lib/i18n/dictionaries'
 import { homeSchema } from '@/lib/schema'
 import { buildPageMetadata, samePath } from '@/lib/seo/metadata'
+import { BotsShowcase } from '@/views/BotsShowcase'
 import { ContactForm } from '@/views/ContactForm'
 import { Hero } from '@/views/Hero'
 import { Methodology } from '@/views/Methodology'
@@ -33,6 +34,7 @@ export default async function HomePage() {
       <ServicesHome />
       <Methodology />
       <SocialProof />
+      <BotsShowcase copy={dict.botsShowcase} placement="home_bots" />
       <ContactForm
         strings={dict.contact.form}
         responseTime={dict.site.responseTime}

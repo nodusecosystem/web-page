@@ -11,7 +11,7 @@ type SitemapRoute = {
   priority: number
 }
 
-const CONTENT_UPDATED_AT = '2026-11-11'
+const CONTENT_UPDATED_AT = '2026-12-06'
 
 const PAGE_ROUTES: SitemapRoute[] = [
   { paths: samePath(''), lastModified: CONTENT_UPDATED_AT, changeFrequency: 'monthly', priority: 1 },

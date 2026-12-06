@@ -85,8 +85,12 @@ export function GlassButton({
       )
     }
 
+    const external = /^https?:\/\//.test(href)
+      ? { target: '_blank', rel: 'noopener noreferrer' }
+      : undefined
+
     return (
-      <a ref={ref as Ref<HTMLAnchorElement>} href={href} {...anchorProps}>
+      <a ref={ref as Ref<HTMLAnchorElement>} href={href} {...anchorProps} {...external}>
         {label}
       </a>
     )

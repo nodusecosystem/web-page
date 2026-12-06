@@ -17,6 +17,7 @@ import { CRM_URL } from '@/lib/constants/site'
 import { localePath } from '@/lib/format'
 import { getDictionary, getLocale, type Dictionary, type Locale } from '@/lib/i18n/dictionaries'
 import type { Breadcrumb } from '@/lib/seo/breadcrumbs'
+import { BotsShowcase } from '@/views/BotsShowcase'
 
 type ServicePage = Dictionary['servicePages']['items'][ServicePageId]
 type ServiceCommon = Dictionary['servicePages']['common']
@@ -276,6 +277,7 @@ export async function ServiceLanding({ id, breadcrumbs }: Readonly<ServiceLandin
       <Definition page={page} platform={id === 'crm-arm' ? crmPlatform : undefined} />
       <Includes page={page} heading={common.includesHeading} />
       <Process page={page} heading={common.processHeading} />
+      {id === 'automatizacion-ia' ? <BotsShowcase copy={dict.botsShowcase} placement="service_bots" /> : null}
       <Audience page={page} heading={common.audienceHeading} />
       <RelatedServices ids={page.related.filter(isServicePageId)} dict={dict} locale={locale} />
     </>

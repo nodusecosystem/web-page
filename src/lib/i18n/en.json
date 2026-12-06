@@ -331,6 +331,113 @@
       }
     ]
   },
+  "botsShowcase": {
+    "heading": "Bots already serving our clients",
+    "subheading": "We have built AI assistants that answer, qualify and book over WhatsApp in each brand's voice. Here is what a conversation with each one looks like.",
+    "exampleLabel": "Sample conversation",
+    "online": "online",
+    "typing": "typing…",
+    "replayLabel": "Replay {name}'s conversation",
+    "ctaText": "Want to see how it would work for your business?",
+    "ctaChat": "Try the website chat",
+    "ctaAndrea": "Talk to Andrea on WhatsApp",
+    "andreaMessage": "Hi Andrea, I want to see how to automate my business's WhatsApp",
+    "items": [
+      {
+        "id": "margarita",
+        "name": "Margarita",
+        "business": "Online store",
+        "messages": [
+          {
+            "from": "user",
+            "text": "Hi, do you have the beige blouse in size M?"
+          },
+          {
+            "from": "bot",
+            "text": "Hi! I'm Margarita 👋 Yes, we have 3 left in size M. Shall I set one aside for you?"
+          },
+          {
+            "from": "user",
+            "text": "Yes, how long does shipping to Medellín take?"
+          },
+          {
+            "from": "bot",
+            "text": "It arrives in 2 to 3 business days. I'll send you the payment link and, once it's confirmed, your tracking number 📦"
+          },
+          {
+            "from": "user",
+            "text": "Perfect, thanks"
+          },
+          {
+            "from": "bot",
+            "text": "My pleasure! I'll let you know here when your order ships."
+          }
+        ]
+      },
+      {
+        "id": "sara",
+        "name": "Sara",
+        "business": "Personal brand",
+        "messages": [
+          {
+            "from": "user",
+            "text": "Hi, I'm interested in the mentorship. How does it work?"
+          },
+          {
+            "from": "bot",
+            "text": "Hi! I'm Sara ✨ To recommend the right program, what would you like to achieve in the coming months?"
+          },
+          {
+            "from": "user",
+            "text": "I want to grow my brand on social media"
+          },
+          {
+            "from": "bot",
+            "text": "Great goal! The 1:1 mentorship is made for that. Shall I book you a discovery call? I have Thursday 4:00 p.m. or Friday 10:00 a.m."
+          },
+          {
+            "from": "user",
+            "text": "Thursday"
+          },
+          {
+            "from": "bot",
+            "text": "Done ✅ You'll get the invitation by email and a reminder the day before."
+          }
+        ]
+      },
+      {
+        "id": "andrea",
+        "name": "Andrea",
+        "business": "NODUS ECOSYSTEM",
+        "messages": [
+          {
+            "from": "user",
+            "text": "Hi, I get so many messages I can't keep up"
+          },
+          {
+            "from": "bot",
+            "text": "Hi! I'm Andrea, from NODUS 🙌 Where do your customers message you most: WhatsApp, Instagram or forms?"
+          },
+          {
+            "from": "user",
+            "text": "Mostly WhatsApp, and after hours they get lost"
+          },
+          {
+            "from": "bot",
+            "text": "We solve that with an assistant like me: it answers around the clock, qualifies every customer and logs them in your CRM."
+          },
+          {
+            "from": "user",
+            "text": "Sounds good, how do we start?"
+          },
+          {
+            "from": "bot",
+            "text": "Let's book a free discovery call 📅 I'll share the open time slots."
+          }
+        ]
+      }
+    ]
+  },
   "about": {
     "hero": {
       "titleStart": "A digital growth partner from Colombia,",
@@ -861,9 +968,56 @@
     "button": "Back to home",
     "contactLink": "Or talk to us"
   },
-  "floatingWhatsApp": {
-    "ariaLabel": "Chat with NODUS on WhatsApp",
-    "tooltip": "Hi NODUS, I'd like to know more about your monthly plans"
+  "chat": {
+    "launcherLabel": "Open the AI assistant",
+    "launcherTooltip": "Questions? Ask the AI assistant",
+    "title": "AI assistant",
+    "subtitle": "NODUS ECOSYSTEM · instant answers",
+    "closeLabel": "Close the chat",
+    "greeting": "Hi! I'm the NODUS ECOSYSTEM AI assistant. Ask me about our services, how we work or our plans. I can also book you a free discovery call.",
+    "suggestionsLabel": "Suggested questions",
+    "suggestions": [
+      "What services do you offer?",
+      "How does the monthly plan work?",
+      "Can you automate my WhatsApp?",
+      "I want to book a call"
+    ],
+    "inputLabel": "Type your question",
+    "inputPlaceholder": "Type your question…",
+    "send": "Send",
+    "typing": "The assistant is typing…",
+    "error": "I couldn't answer right now. Try again or message Andrea on WhatsApp.",
+    "rateLimited": "You're sending messages too fast. Wait a moment and try again.",
+    "limitReached": "You've reached this chat's message limit. To keep going, Andrea can help you on WhatsApp.",
+    "disclaimer": "AI-generated answers. Don't share sensitive data.",
+    "privacyLink": "Privacy",
+    "andrea": {
+      "title": "Talk to Andrea, our WhatsApp assistant",
+      "text": "She shows you live how we automate a business's WhatsApp customer service.",
+      "button": "Open WhatsApp",
+      "message": "Hi Andrea, I'm coming from the NODUS website chat"
+    },
+    "booking": {
+      "title": "Book your discovery call",
+      "detail": "1 hour · free · Google Meet",
+      "timeZone": "Colombia time (COT)",
+      "loading": "Looking for open slots…",
+      "empty": "There are no open slots in the coming days. Message Andrea on WhatsApp and we'll find one.",
+      "error": "I couldn't check the calendar. Message Andrea on WhatsApp and we'll book it.",
+      "nameLabel": "Name",
+      "emailLabel": "Email",
+      "consentLabel": "I agree to the processing of my personal data under the",
+      "consentLink": "privacy policy",
+      "confirm": "Confirm call",
+      "submitting": "Booking…",
+      "change": "Change time",
+      "booked": "Done! Your call is booked for {day} at {time} (Colombia time). The Google Meet invitation was sent to {email}.",
+      "taken": "That slot was just taken. Please pick another one.",
+      "failed": "I couldn't book it automatically. Message Andrea on WhatsApp and we'll confirm it.",
+      "nameTooShort": "Enter your name (at least {min} letters).",
+      "emailInvalid": "Enter a valid email.",
+      "consentRequired": "You must accept the data processing terms to book."
+    }
   },
   "scrollToTop": {
     "ariaLabel": "Back to top"
@@ -1009,7 +1163,8 @@
               "items": [
                 "Contact form: your name and email and, optionally, your company website, your main challenge and a message.",
                 "Call scheduling: if you pick a date and time, we also record the booked slot, along with the form data, to create the video call.",
-                "WhatsApp: if you message us from the Site’s button, we receive your phone number, your profile name and the content of the conversation.",
+                "The Site’s AI assistant: the questions you type in the chat. We do not store the history: it is sent to the AI provider only to generate each answer and disappears when you close or reload the page. If you book a call from the chat, we record your name, your email and the booked slot, along with your latest chat messages as context for the call.",
+                "WhatsApp: if you message us from the Site, we receive your phone number, your profile name and the content of the conversation. You are served by Andrea, our AI-powered virtual assistant.",
                 "Onboarding form (clients only): the company and contact details you provide when starting a contracted service, such as your brand, website, channels and team.",
                 "Browsing data: only if you accept analytics cookies, Google Analytics collects information about your visit (pages viewed, duration, device, browser, approximate location and traffic source) linked to a pseudonymous identifier. See the Cookie policy for details."
               ]
@@ -1025,6 +1180,7 @@
                 "Answering your requests, preparing the diagnosis and sending you any commercial proposal you ask for.",
                 "Scheduling, confirming and managing the diagnostic video call, including sending the invitation and reminders.",
                 "Handling the conversations you start via WhatsApp or email.",
+                "Answering your questions about NODUS and its services through the Site’s AI assistant.",
                 "Delivering contracted services: we use onboarding data to set up your brand, website, campaigns and automations.",
                 "Measuring and improving the Site with aggregated usage statistics, only if you accept analytics cookies.",
                 "Complying with legal, accounting and tax obligations and responding to requests from competent authorities."
@@ -1048,6 +1204,7 @@
             {
               "items": [
                 "Vercel: Site hosting and server technical logs.",
+                "Anthropic: the artificial intelligence model (Claude) that generates the Site assistant’s answers from your chat messages; under its commercial terms, it does not use that data to train its models.",
                 "EmailJS: delivering contact form messages to our inbox.",
                 "Google: Google Analytics (only with your consent), and Google Calendar and Google Meet to create the video call and send the invitation.",
                 "Nodus CRM, our in-house platform hosted on Supabase and Vercel: recording call bookings and sales follow-up.",
@@ -1065,6 +1222,7 @@
             {
               "items": [
                 "Contact requests, call bookings and WhatsApp conversations: for as long as needed to serve you or until you ask us to delete them.",
+                "AI assistant messages: NODUS does not keep them; the AI provider may retain them for a limited period for security purposes, under its terms.",
                 "Client and onboarding data: for the duration of the contract and, afterwards, for the periods required by accounting, tax and commercial rules (up to 10 years for accounting records, under article 28 of Colombian Law 962 of 2005).",
                 "Google Analytics data: for the retention period configured in Google Analytics, up to 14 months.",
                 "Server technical logs: for the limited period set by the hosting provider for security purposes."

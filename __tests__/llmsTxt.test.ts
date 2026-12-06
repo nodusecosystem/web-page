@@ -39,7 +39,7 @@ describe('llms.txt', () => {
 
   it('includes the contact channels', () => {
     expect(content).toContain(CONTACT_EMAIL)
-    expect(content).toContain('+57 310 6769289')
+    expect(content).toContain('+57 312 8873065')
     expect(content).toContain('https://www.linkedin.com/company/nodusecosystem')
   })
 

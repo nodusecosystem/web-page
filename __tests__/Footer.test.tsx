@@ -60,7 +60,7 @@ describe('Footer', () => {
   it('renders the contact details and service area', async () => {
     render(await Footer())
     expect(screen.getByRole('link', { name: CONTACT_EMAIL })).toHaveAttribute('href', `mailto:${CONTACT_EMAIL}`)
-    expect(screen.getByRole('link', { name: CONTACT_PHONE })).toHaveAttribute('href', 'tel:+573106769289')
+    expect(screen.getByRole('link', { name: CONTACT_PHONE })).toHaveAttribute('href', 'tel:+573128873065')
     expect(screen.getByText(esDict.layout.footer.serviceArea)).toBeInTheDocument()
   })
 

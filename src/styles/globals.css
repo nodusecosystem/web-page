@@ -29,6 +29,7 @@
   --animate-fade-in-late: fade-in 0.4s ease-out 1s backwards;
   --animate-fade-in-up: fade-in-up 0.6s ease-out 0.15s backwards;
   --animate-ping-once: ping-once 1s cubic-bezier(0, 0, 0.2, 1) forwards;
+  --animate-message-in: message-in 0.3s cubic-bezier(0.23, 1, 0.32, 1);
 
   @keyframes fade-in {
     from {
@@ -40,6 +41,13 @@
     from {
       opacity: 0;
       translate: 0 24px;
+    }
+  }
+
+  @keyframes message-in {
+    from {
+      opacity: 0;
+      translate: 0 8px;
     }
   }
 

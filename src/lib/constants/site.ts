@@ -27,7 +27,7 @@ export const CRM_URL = 'https://crm.nodusecosystem.com'
 export const GA_MEASUREMENT_ID = 'G-KHHHJZD9LB'
 
 export const CONTACT_EMAIL = 'info@nodusecosystem.com'
-export const CONTACT_PHONE = '+57 310 6769289'
+export const CONTACT_PHONE = '+57 312 8873065'
 export const CONTACT_COUNTRY = 'Colombia'
 export const CONTACT_COUNTRY_CODE = 'CO'
 
@@ -46,7 +46,7 @@ export const SERVICE_AREA = [
   { type: 'Country', name: 'Canada' },
 ] as const
 
-export const WHATSAPP_NUMBER = '573106769289'
+export const WHATSAPP_NUMBER = CONTACT_PHONE.replace(/\D/g, '')
 
 export const buildWhatsAppLink = (message: string): string =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`

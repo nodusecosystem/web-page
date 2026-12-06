@@ -99,7 +99,7 @@ describe('sitemap.xml', () => {
 
   it('uses fixed content dates instead of the build time', () => {
     expect(new Set(entries.map((entry) => entry.lastModified))).toEqual(
-      new Set(['2026-11-11', LEGAL_UPDATED_AT]),
+      new Set(['2026-12-06', LEGAL_UPDATED_AT]),
     )
   })
 

@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # NODUS ECOSYSTEM — Guía para Agentes
 
-Web bilingüe (es/en) del growth partner de marketing y estrategia digital **NODUS ECOSYSTEM** (descriptor: «digital strategy»). Mercado: Latinoamérica y Norteamérica, base en Colombia. Usa siempre `SITE_NAME` (`NODUS ECOSYSTEM`) como nombre de entidad; no reintroduzcas variantes («nodus: digital strategy», «Nodus»). Vocabulario de marca: **growth partner** (no «agencia») en todo texto visible; «agencia» solo vive en campos para máquinas (`RELATED_SEARCH_TERMS`: `knowsAbout` y `llms.txt`), nunca como texto oculto al usuario (Google lo penaliza). El asistente de IA del CRM se llama **Mar-IA**. No se ofrece edición de video. Landing page de conversión en Next.js 16 (App Router) + TypeScript strict + Tailwind CSS v4.
+Web bilingüe (es/en) del growth partner de marketing y estrategia digital **NODUS ECOSYSTEM** (descriptor: «digital strategy»). Mercado: Latinoamérica y Norteamérica, base en Colombia. Usa siempre `SITE_NAME` (`NODUS ECOSYSTEM`) como nombre de entidad; no reintroduzcas variantes («nodus: digital strategy», «Nodus»). Vocabulario de marca: **growth partner** (no «agencia») en todo texto visible; «agencia» solo vive en campos para máquinas (`RELATED_SEARCH_TERMS`: `knowsAbout` y `llms.txt`), nunca como texto oculto al usuario (Google lo penaliza). El asistente de IA del CRM se llama **Mar-IA**; la asistente de WhatsApp (número de contacto del sitio) es **Andrea**; el chat del sitio no tiene nombre propio («Asistente de IA»). No se ofrece edición de video. Landing page de conversión en Next.js 16 (App Router) + TypeScript strict + Tailwind CSS v4.
 
 ## Comandos
 
@@ -29,7 +29,7 @@ Web bilingüe (es/en) del growth partner de marketing y estrategia digital **NOD
 
 - **Next.js 16.x** (App Router, Turbopack) — leer `node_modules/next/dist/docs/` antes de tocar APIs de Next. Hay cambios breaking respecto a versiones anteriores.
 - React 19, TypeScript 5 (strict), Tailwind CSS v4 (CSS-first, sin `tailwind.config.ts`).
-- `lucide-react` (iconos), `gsap` (efectos reactbits), `ogl` (WebGL), `zustand` (booking store), `@emailjs/browser` (envío del formulario; con hora elegida, antes se reserva en el CRM), `clsx` + `tailwind-merge` (utility `cn`).
+- `lucide-react` (iconos), `gsap` (efectos reactbits), `ogl` (WebGL), `zustand` (booking store), `@emailjs/browser` (envío del formulario; con hora elegida, antes se reserva en el CRM), `@anthropic-ai/sdk` (solo servidor: asistente de IA en `/api/chat`), `clsx` + `tailwind-merge` (utility `cn`).
 - **i18n sin librerías**: diccionarios en `src/lib/i18n/{es,en}.json`, lectura con `lang()` de `next/root-params` y redirección por `Accept-Language` en `src/proxy.ts`.
 - Vitest + React Testing Library + jest-dom.
 
@@ -40,15 +40,18 @@ src/
 ├── app/
 │   ├── [lang]/              # Rutas bilingües: /, /about, /services, /services/[slug], /contact,
 │   │   │                    # /aviso-legal, /politica-de-privacidad, /politica-de-cookies, /onboarding (noindex)
-│   │   └── layout.tsx       # Metadata global, Header, Footer, WhatsApp, ScrollToTop
+│   │   └── layout.tsx       # Metadata global, Header, Footer, ChatLauncher, ScrollToTop
+│   ├── api/chat/route.ts    # Asistente de IA: stream NDJSON con Claude (Haiku), límites y herramientas de UI
 │   ├── robots.ts, sitemap.ts, llms.txt/, llms-full.txt/, global-not-found.tsx
 ├── components/
 │   ├── ui/                  # Button, GlassButton, Card, Container, Section, Badge, Input, Textarea,
-│   │   │                    # Logo, FAQSection, TechStack, FloatingWhatsApp, ScrollToTop,
-│   │   │                    # BookingCalendar, GlowCursor, ServicesGrid
+│   │   │                    # Logo, FAQSection, TechStack, ScrollToTop,
+│   │   │                    # BookingCalendar, GlowCursor, ServicesGrid, ChatDemo
 │   │   ├── brand/           # IsotipoLogo, HorizontalLogo, LogoFull (SVG inline)
 │   │   └── reactbits/       # Efectos GSAP/WebGL (StrokeText, CursorGrid, GlassSurface, BorderGlow…)
 │   ├── animations/          # 'use client' — AnimatedHeading, AnimatedCounter, HeroBackground; server: ScrollReveal, PageTransition
+│   ├── chat/                # 'use client' — ChatLauncher (botón flotante; carga ChatPanel al abrir), ChatPanel,
+│   │                        # ChatBooking (agendador dentro del chat), ChatCtas (abrir chat / Andrea)
 │   ├── layout/              # Header ('use client'), Footer (server), LanguageLinks ('use client')
 │   └── seo/                 # JsonLd (script ld+json escapado)
 ├── views/                   # Secciones complejas (Hero, Services, ContactForm…) — siempre Server Components
@@ -62,6 +65,8 @@ src/
 │   ├── fonts.ts             # Modica + Century Gothic (next/font/local), compartidas por layout y global-not-found
 │   ├── booking-actions.ts   # 'use server': franjas libres y reserva contra el CRM (/api/web/agenda/*, WEB_BOOKING_SECRET)
 │   ├── booking-slots.ts     # Franjas en hora de Colombia (UTC-5 fijo) y respaldo si el CRM no responde
+│   ├── chat/                # protocol.ts (contrato cliente/servidor y validación), prompt.ts (reglas + conocimiento
+│   │                        # cacheado + herramientas), rate-limit.ts, use-chat.ts, use-chat-playback.ts, chat-store.ts
 │   └── cn.ts, format.ts (format, localePath), types.ts, validation.ts, emailjs.ts, booking-store.ts, use-mobile.ts,
 │                            # use-reduced-motion.ts, use-presence.ts (montaje durante la salida CSS)
 ├── proxy.ts                 # Redirección a /es o /en
@@ -70,7 +75,7 @@ src/
 
 ## Reglas de React y Rendimiento
 
-1. **Server Components por defecto.** `'use client'` solo en hojas finales interactivas: `Header`, `ContactForm`, `BookingCalendar`, `GlowCursor` y los wrappers de `animations/`/`reactbits/`.
+1. **Server Components por defecto.** `'use client'` solo en hojas finales interactivas: `Header`, `ContactForm`, `BookingCalendar`, `GlowCursor`, `ChatDemo`, los componentes de `chat/` y los wrappers de `animations/`/`reactbits/`.
 2. **Las vistas (views/) SIEMPRE son Server Components.** Las animaciones se aplican anidando wrappers (`ScrollReveal`, solo CSS) o clases de animación — nunca marques una vista entera como `'use client'`.
 3. Componentes pequeños, sin lógica compleja en el render. Complejidad cognitiva baja (Sonar).
 4. Los enlaces internos se construyen con `localePath(locale, path)`; `GlassButton` renderiza `next/link` para rutas internas y `<a>` para externas/anclas.
@@ -128,7 +133,7 @@ Utilities custom: `text-gradient-brand`, `bg-grid-pattern` y `glass-panel*` (def
 ## Contenido y datos — dónde editarlos
 
 - **Copy bilingüe:** `src/lib/i18n/es.json` y `src/lib/i18n/en.json`. Ambos comparten claves: si añades una, añádela en los dos. Metadata de cada página en `metadata.*` y documentos legales en `legal.*` (estructura `sections: [{ heading, blocks }]`, donde cada bloque es un párrafo o `{ items: [...] }`; los datos de contacto van como `{email}`, `{phone}`, `{site}`, `{crmPrivacy}` y `{gaCookie}` y se rellenan desde las constantes con `fillLegalText`).
-- **Contacto y redes:** `src/lib/constants/site.ts` (email, teléfono, WhatsApp, RRSS).
+- **Contacto y redes:** `src/lib/constants/site.ts` (email, teléfono, RRSS). `WHATSAPP_NUMBER` se deriva de `CONTACT_PHONE` (el número de Andrea).
 - **Formulario:** `src/lib/constants/contact.ts` + `src/lib/validation.ts` (los mensajes viven en el JSON).
 - **JSON-LD:** `src/lib/schema.ts`.
 - **Landings de servicio:** ids y slugs en `src/lib/constants/services.ts`; copy en `servicePages.items.<id>` de ambos JSON (meta, hero, definición citable, incluye, proceso, audiencia, FAQ, relacionados, CTA). Añadir una landing = id + slugs + copy en los dos JSON.
@@ -136,6 +141,15 @@ Utilities custom: `text-gradient-brand`, `bg-grid-pattern` y `glass-panel*` (def
 - **Páginas legales:** rutas, metadata y fecha de versión (`LEGAL_UPDATED_AT`, se muestra en la página y va al sitemap: actualízala al cambiar el texto) en `src/lib/legal.ts`. Son indexables, emiten `WebPage` + `BreadcrumbList` y aparecen en sitemap y `llms.txt`. Base legal: Ley 1581 de 2012 y Decreto 1377 de 2013 (Colombia); si cambian los datos que recoge la web (formulario, proveedores, cookies), actualiza la política de privacidad y la de cookies.
 
 Para cambiar copias, casos o datos de contacto: **editar los JSON/constants**, nunca el código de las vistas.
+
+## Asistente de IA (chat del sitio)
+
+- **Flujo:** `ChatLauncher` (en el layout de `(site)`) sustituye al botón flotante de WhatsApp; el panel se importa con `next/dynamic` solo al abrirlo (cero JS del chat en la carga inicial). Cualquier parte de la página lo abre con `useChatStore().openChat()`.
+- **Servidor:** `src/app/api/chat/route.ts` (API Route: endpoint público con streaming). Modelo `claude-haiku-5-5`, `effort: low`. El conocimiento es `buildLlmsFullTxt()` + planes, metodología y bots (`lib/chat/prompt.ts`), en un bloque de sistema cacheado (1 h); el idioma de la página va después del punto de caché. Cambiar copy en los JSON actualiza el chat.
+- **Herramientas de UI (sin ejecución en servidor):** `ofrecer_andrea` → tarjeta con enlace a WhatsApp (Andrea) con un resumen prellenado; `mostrar_agenda` → `ChatBooking`, que reusa `getBookingSlots`/`bookCall`. La IA **nunca** reserva: la reserva exige que el usuario elija franja, rellene nombre/correo y marque el consentimiento.
+- **Límites:** 20 mensajes del usuario por conversación, 500 caracteres por mensaje, `max_tokens` 2048, Origin = Host, 8 peticiones/min por IP en memoria (segunda capa) y la regla de rate limit del Firewall de Vercel sobre `/api/chat` (primera capa). `proxy.ts` excluye `/api/`.
+- **Privacidad:** el historial vive solo en memoria del navegador; no se guarda en servidor. Anthropic figura como encargado en la política de privacidad.
+- **Vitrina de bots** (`views/BotsShowcase.tsx`, copy en `botsShowcase.*`): home (tras casos de éxito) y landing de `automatizacion-ia`. Conversaciones de ejemplo animadas por `useChatPlayback`: en SSR llegan completas en el HTML; con movimiento reducido no se animan.
 
 ## SEO Técnico
 
@@ -153,7 +167,7 @@ Para cambiar copias, casos o datos de contacto: **editar los JSON/constants**, n
 - Imports explícitos desde `vitest` (`describe`, `it`, `expect`, `vi`) — sin globals.
 - `next/root-params` se mockea en los tests de server components: `vi.mock('next/root-params', () => ({ lang: () => Promise.resolve('es') }))`.
 - El setup (`vitest.setup.ts`) mockea IntersectionObserver/ResizeObserver/matchMedia y el contexto de canvas para GSAP/OGL.
-- Tests de componentes críticos: Button, GlassButton, ScrollReveal, TiltedCard, Header, ContactForm, Hero, Footer, Input, Textarea, FAQSection, TechStack, FloatingWhatsApp, ScrollToTop, BookingFlow, LegalPage, PageCtas, ServiceLanding; y `seo.test.ts` (metadata, robots, sitemap, @graph, slugs, llms-full). Añadir tests al crear UI nueva.
+- Tests de componentes críticos: Button, GlassButton, ScrollReveal, TiltedCard, Header, ContactForm, Hero, Footer, Input, Textarea, FAQSection, TechStack, ChatLauncher, ChatPanel, BotsShowcase/ChatDemo, ScrollToTop, BookingFlow, LegalPage, PageCtas, ServiceLanding; `seo.test.ts` (metadata, robots, sitemap, @graph, slugs, llms-full) y `chatProtocol`/`chatRoute` (validación, límites, stream). Añadir tests al crear UI nueva.
 
 ## Política de calidad (Sonar / ESLint)
 

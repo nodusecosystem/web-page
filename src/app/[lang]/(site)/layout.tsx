@@ -1,9 +1,9 @@
 import { lang } from 'next/root-params'
+import { ChatLauncher } from '@/components/chat/ChatLauncher'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
-import { FloatingWhatsApp } from '@/components/ui/FloatingWhatsApp'
 import { ScrollToTop } from '@/components/ui/ScrollToTop'
-import { buildWhatsAppLink } from '@/lib/constants/site'
+import { LEGAL_DOCUMENTS } from '@/lib/constants/legal'
 import { getDictionary } from '@/lib/i18n/dictionaries'
 import { localePath } from '@/lib/format'
 
@@ -31,10 +31,10 @@ export default async function SiteLayout({ children }: Readonly<{ children: Reac
         {children}
       </main>
       <Footer />
-      <FloatingWhatsApp
-        href={buildWhatsAppLink(dict.site.whatsappMessage)}
-        ariaLabel={dict.floatingWhatsApp.ariaLabel}
-        tooltip={dict.floatingWhatsApp.tooltip}
+      <ChatLauncher
+        strings={dict.chat}
+        locale={locale}
+        privacyHref={localePath(locale, LEGAL_DOCUMENTS.privacy)}
       />
       <ScrollToTop ariaLabel={dict.scrollToTop.ariaLabel} />
     </>
