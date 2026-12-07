@@ -971,53 +971,7 @@
   "chat": {
     "launcherLabel": "Open the AI assistant",
     "launcherTooltip": "Questions? Ask the AI assistant",
-    "title": "AI assistant",
-    "subtitle": "NODUS ECOSYSTEM · instant answers",
-    "closeLabel": "Close the chat",
-    "greeting": "Hi! I'm the NODUS ECOSYSTEM AI assistant. Ask me about our services, how we work or our plans. I can also book you a free discovery call.",
-    "suggestionsLabel": "Suggested questions",
-    "suggestions": [
-      "What services do you offer?",
-      "How does the monthly plan work?",
-      "Can you automate my WhatsApp?",
-      "I want to book a call"
-    ],
-    "inputLabel": "Type your question",
-    "inputPlaceholder": "Type your question…",
-    "send": "Send",
-    "typing": "The assistant is typing…",
-    "error": "I couldn't answer right now. Try again or message Andrea on WhatsApp.",
-    "rateLimited": "You're sending messages too fast. Wait a moment and try again.",
-    "limitReached": "You've reached this chat's message limit. To keep going, Andrea can help you on WhatsApp.",
-    "disclaimer": "AI-generated answers. Don't share sensitive data.",
-    "privacyLink": "Privacy",
-    "andrea": {
-      "title": "Talk to Andrea, our WhatsApp assistant",
-      "text": "She shows you live how we automate a business's WhatsApp customer service and quotes Nodus CRM for you.",
-      "button": "Open WhatsApp",
-      "message": "Hi Andrea, I'm coming from the NODUS website chat"
-    },
-    "booking": {
-      "title": "Book your discovery call",
-      "detail": "1 hour · free · Google Meet",
-      "timeZone": "Colombia time (COT)",
-      "loading": "Looking for open slots…",
-      "empty": "There are no open slots in the coming days. Message Andrea on WhatsApp and we'll find one.",
-      "error": "I couldn't check the calendar. Message Andrea on WhatsApp and we'll book it.",
-      "nameLabel": "Name",
-      "emailLabel": "Email",
-      "consentLabel": "I agree to the processing of my personal data under the",
-      "consentLink": "privacy policy",
-      "confirm": "Confirm call",
-      "submitting": "Booking…",
-      "change": "Change time",
-      "booked": "Done! Your call is booked for {day} at {time} (Colombia time). The Google Meet invitation was sent to {email}.",
-      "taken": "That slot was just taken. Please pick another one.",
-      "failed": "I couldn't book it automatically. Message Andrea on WhatsApp and we'll confirm it.",
-      "nameTooShort": "Enter your name (at least {min} letters).",
-      "emailInvalid": "Enter a valid email.",
-      "consentRequired": "You must accept the data processing terms to book."
-    }
+    "closeLabel": "Close the chat"
   },
   "scrollToTop": {
     "ariaLabel": "Back to top"
@@ -1043,7 +997,7 @@
             {
               "items": [
                 "Email: {email}",
-                "Phone and WhatsApp: {phone}",
+                "WhatsApp: {phone}",
                 "Business hours: Monday to Friday, 9:00 a.m. to 6:00 p.m. (Colombia time)"
               ]
             },
@@ -1298,7 +1252,7 @@
         {
           "heading": "14. Contact and supervisory authority",
           "blocks": [
-            "Controller: NODUS ECOSYSTEM, Colombia. Email for privacy matters, exercising your rights and data deletion: {email}. Phone and WhatsApp: {phone}.",
+            "Controller: NODUS ECOSYSTEM, Colombia. Email for privacy matters, exercising your rights and data deletion: {email}. WhatsApp: {phone}.",
             "Supervisory authority in Colombia: Superintendence of Industry and Commerce (SIC), Carrera 13 No. 27-00, Bogotá D.C., www.sic.gov.co, phone +57 601 587 0000."
           ]
         }

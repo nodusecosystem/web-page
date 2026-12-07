@@ -3,11 +3,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ChatPanel } from '@/components/chat/ChatPanel'
 import { bookCall, getBookingSlots } from '@/lib/booking-actions'
 import { WHATSAPP_NUMBER } from '@/lib/constants/site'
-import esDict from '@/lib/i18n/es.json'
+import strings from '@/lib/i18n/chat/es.json'
 
 vi.mock('@/lib/booking-actions', () => ({ getBookingSlots: vi.fn(), bookCall: vi.fn() }))
 
-const strings = esDict.chat
 const getBookingSlotsMock = vi.mocked(getBookingSlots)
 const bookCallMock = vi.mocked(bookCall)
 const fetchMock = vi.fn<typeof fetch>()
@@ -19,7 +18,7 @@ function streamResponse(events: object[]): Response {
 
 function renderPanel() {
   return render(
-    <ChatPanel open onClose={vi.fn()} strings={strings} locale="es" privacyHref="/es/politica-de-privacidad" />,
+    <ChatPanel open onClose={vi.fn()} closeLabel="Cerrar el chat" locale="es" privacyHref="/es/politica-de-privacidad" />,
   )
 }
 

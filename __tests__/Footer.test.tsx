@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { Footer } from '@/components/layout/Footer'
 import { SERVICE_PAGE_IDS, servicePagePath } from '@/lib/constants/services'
-import { CONTACT_EMAIL, CONTACT_PHONE, SITE_NAME, SOCIAL_LINKS } from '@/lib/constants/site'
+import { buildWhatsAppLink, CONTACT_EMAIL, CONTACT_PHONE, SITE_NAME, SOCIAL_LINKS } from '@/lib/constants/site'
 import { localePath } from '@/lib/format'
 import esDict from '@/lib/i18n/es.json'
 
@@ -60,7 +60,10 @@ describe('Footer', () => {
   it('renders the contact details and service area', async () => {
     render(await Footer())
     expect(screen.getByRole('link', { name: CONTACT_EMAIL })).toHaveAttribute('href', `mailto:${CONTACT_EMAIL}`)
-    expect(screen.getByRole('link', { name: CONTACT_PHONE })).toHaveAttribute('href', 'tel:+573128873065')
+    const whatsapp = screen.getByRole('link', { name: CONTACT_PHONE })
+    expect(whatsapp).toHaveAttribute('href', buildWhatsAppLink(esDict.site.whatsappMessage))
+    expect(whatsapp).toHaveAttribute('target', '_blank')
+    expect(document.querySelector('a[href^="tel:"]')).toBeNull()
     expect(screen.getByText(esDict.layout.footer.serviceArea)).toBeInTheDocument()
   })
 

@@ -3,7 +3,7 @@
 import { MessageCircle, X } from 'lucide-react'
 import dynamic from 'next/dynamic'
 import { useEffect, useRef, useState } from 'react'
-import type { ChatStrings } from '@/components/chat/types'
+import type { LauncherStrings } from '@/components/chat/types'
 import { useChatStore } from '@/lib/chat/chat-store'
 import { cn } from '@/lib/cn'
 import { usePrefersReducedMotion } from '@/lib/use-reduced-motion'
@@ -14,7 +14,7 @@ const loadPanel = () => import('@/components/chat/ChatPanel').then((module) => m
 const ChatPanel = dynamic(loadPanel, { ssr: false })
 
 type ChatLauncherProps = {
-  strings: ChatStrings
+  strings: LauncherStrings
   locale: string
   privacyHref: string
 }
@@ -46,7 +46,13 @@ export function ChatLauncher({ strings, locale, privacyHref }: Readonly<ChatLaun
   return (
     <>
       {mounted ? (
-        <ChatPanel open={open} onClose={close} strings={strings} locale={locale} privacyHref={privacyHref} />
+        <ChatPanel
+          open={open}
+          onClose={close}
+          closeLabel={strings.closeLabel}
+          locale={locale}
+          privacyHref={privacyHref}
+        />
       ) : null}
       <button
         ref={buttonRef}

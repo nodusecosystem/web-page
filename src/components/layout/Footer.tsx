@@ -1,13 +1,13 @@
-import { Mail, MapPin, Phone } from 'lucide-react'
+import { Mail, MapPin } from 'lucide-react'
 import Link from 'next/link'
 import { CookiePreferencesButton } from '@/components/consent/CookiePreferencesButton'
 import { LanguageLinks } from '@/components/layout/LanguageLinks'
 import { LogoFull } from '@/components/ui/brand/LogoFull'
 import { Container } from '@/components/ui/Container'
-import { FacebookIcon, InstagramIcon, LinkedInIcon } from '@/components/ui/social-icons'
+import { FacebookIcon, InstagramIcon, LinkedInIcon, WhatsAppIcon } from '@/components/ui/social-icons'
 import type { ComponentType, SVGProps } from 'react'
 import { SERVICE_PAGE_IDS, servicePagePath } from '@/lib/constants/services'
-import { CONTACT_EMAIL, CONTACT_PHONE, SITE_NAME, SOCIAL_LINKS } from '@/lib/constants/site'
+import { buildWhatsAppLink, CONTACT_EMAIL, CONTACT_PHONE, SITE_NAME, SOCIAL_LINKS } from '@/lib/constants/site'
 import { format, localePath } from '@/lib/format'
 import { getDictionary, getLocale, LOCALES } from '@/lib/i18n/dictionaries'
 
@@ -42,10 +42,12 @@ export async function Footer() {
                 {CONTACT_EMAIL}
               </a>
               <a
-                href={`tel:${CONTACT_PHONE.replace(/\s/g, '')}`}
+                href={buildWhatsAppLink(dict.site.whatsappMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 hover:text-teal-light"
               >
-                <Phone aria-hidden className="h-4 w-4 text-teal-light" />
+                <WhatsAppIcon className="h-4 w-4 text-teal-light" />
                 {CONTACT_PHONE}
               </a>
               <span className="inline-flex items-start gap-2">

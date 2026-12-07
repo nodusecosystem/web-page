@@ -1,0 +1,48 @@
+{
+  "title": "AI assistant",
+  "subtitle": "NODUS ECOSYSTEM · instant answers",
+  "greeting": "Hi! I'm the NODUS ECOSYSTEM AI assistant. Ask me about our services, how we work or our plans. I can also book you a free discovery call.",
+  "suggestionsLabel": "Suggested questions",
+  "suggestions": [
+    "What services do you offer?",
+    "How does the monthly plan work?",
+    "Can you automate my WhatsApp?",
+    "I want to book a call"
+  ],
+  "inputLabel": "Type your question",
+  "inputPlaceholder": "Type your question…",
+  "send": "Send",
+  "typing": "The assistant is typing…",
+  "error": "I couldn't answer right now. Try again or message Andrea on WhatsApp.",
+  "rateLimited": "You're sending messages too fast. Wait a moment and try again.",
+  "limitReached": "You've reached this chat's message limit. To keep going, Andrea can help you on WhatsApp.",
+  "disclaimer": "AI-generated answers. Don't share sensitive data.",
+  "privacyLink": "Privacy",
+  "andrea": {
+    "title": "Talk to Andrea, our WhatsApp assistant",
+    "text": "She shows you live how we automate a business's WhatsApp customer service and quotes Nodus CRM for you.",
+    "button": "Open WhatsApp",
+    "message": "Hi Andrea, I'm coming from the NODUS website chat"
+  },
+  "booking": {
+    "title": "Book your discovery call",
+    "detail": "1 hour · free · Google Meet",
+    "timeZone": "Colombia time (COT)",
+    "loading": "Looking for open slots…",
+    "empty": "There are no open slots in the coming days. Message Andrea on WhatsApp and we'll find one.",
+    "error": "I couldn't check the calendar. Message Andrea on WhatsApp and we'll book it.",
+    "nameLabel": "Name",
+    "emailLabel": "Email",
+    "consentLabel": "I agree to the processing of my personal data under the",
+    "consentLink": "privacy policy",
+    "confirm": "Confirm call",
+    "submitting": "Booking…",
+    "change": "Change time",
+    "booked": "Done! Your call is booked for {day} at {time} (Colombia time). The Google Meet invitation was sent to {email}.",
+    "taken": "That slot was just taken. Please pick another one.",
+    "failed": "I couldn't book it automatically. Message Andrea on WhatsApp and we'll confirm it.",
+    "nameTooShort": "Enter your name (at least {min} letters).",
+    "emailInvalid": "Enter a valid email.",
+    "consentRequired": "You must accept the data processing terms to book."
+  }
+}

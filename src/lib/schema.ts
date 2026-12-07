@@ -1,8 +1,8 @@
 import {
+  buildWhatsAppLink,
   BUSINESS_HOURS,
   CONTACT_COUNTRY_CODE,
   CONTACT_EMAIL,
-  CONTACT_PHONE,
   CRM_URL,
   OG_IMAGE,
   RELATED_SEARCH_TERMS,
@@ -46,7 +46,6 @@ export function organizationNode(dict: Dictionary, locale: Locale): SchemaNode {
     logo: { '@type': 'ImageObject', url: `${SITE_URL}${SITE_LOGO_PATH}`, width: 531, height: 496 },
     image: `${SITE_URL}${OG_IMAGE.path}`,
     email: CONTACT_EMAIL,
-    telephone: CONTACT_PHONE,
     priceRange: '$$',
     address: { '@type': 'PostalAddress', addressCountry: CONTACT_COUNTRY_CODE },
     areaServed: areaServed(),
@@ -55,7 +54,7 @@ export function organizationNode(dict: Dictionary, locale: Locale): SchemaNode {
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'sales',
-      telephone: CONTACT_PHONE,
+      url: buildWhatsAppLink(dict.site.whatsappMessage),
       email: CONTACT_EMAIL,
       availableLanguage: ['Spanish', 'English'],
       areaServed: areaServed(),

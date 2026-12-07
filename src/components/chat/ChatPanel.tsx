@@ -11,11 +11,15 @@ import { MAX_MESSAGE_CHARS } from '@/lib/chat/protocol'
 import { useChat } from '@/lib/chat/use-chat'
 import { cn } from '@/lib/cn'
 import { buildWhatsAppLink } from '@/lib/constants/site'
+import chatEn from '@/lib/i18n/chat/en.json'
+import chatEs from '@/lib/i18n/chat/es.json'
+
+const CHAT_STRINGS: Record<'es' | 'en', ChatStrings> = { es: chatEs, en: chatEn }
 
 type ChatPanelProps = {
   open: boolean
   onClose: () => void
-  strings: ChatStrings
+  closeLabel: string
   locale: string
   privacyHref: string
 }
@@ -77,7 +81,8 @@ const conversationContext = (messages: readonly PanelMessage[]) =>
     .map((message) => `- ${message.content}`)
     .join('\n')
 
-export function ChatPanel({ open, onClose, strings, locale, privacyHref }: Readonly<ChatPanelProps>) {
+export function ChatPanel({ open, onClose, closeLabel, locale, privacyHref }: Readonly<ChatPanelProps>) {
+  const strings = CHAT_STRINGS[locale === 'en' ? 'en' : 'es']
   const { messages, streaming, error, limitReached, send } = useChat(locale)
   const [draft, setDraft] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
@@ -129,7 +134,7 @@ export function ChatPanel({ open, onClose, strings, locale, privacyHref }: Reado
         <button
           type="button"
           onClick={onClose}
-          aria-label={strings.closeLabel}
+          aria-label={closeLabel}
           className="rounded-full p-2 text-white/80 hover:text-teal-light focus-visible:outline-2 focus-visible:outline-teal-light"
         >
           <X aria-hidden className="h-5 w-5" />

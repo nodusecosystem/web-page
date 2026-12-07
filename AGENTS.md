@@ -133,7 +133,7 @@ Utilities custom: `text-gradient-brand`, `bg-grid-pattern` y `glass-panel*` (def
 ## Contenido y datos — dónde editarlos
 
 - **Copy bilingüe:** `src/lib/i18n/es.json` y `src/lib/i18n/en.json`. Ambos comparten claves: si añades una, añádela en los dos. Metadata de cada página en `metadata.*` y documentos legales en `legal.*` (estructura `sections: [{ heading, blocks }]`, donde cada bloque es un párrafo o `{ items: [...] }`; los datos de contacto van como `{email}`, `{phone}`, `{site}`, `{crmPrivacy}` y `{gaCookie}` y se rellenan desde las constantes con `fillLegalText`).
-- **Contacto y redes:** `src/lib/constants/site.ts` (email, teléfono, RRSS). `WHATSAPP_NUMBER` se deriva de `CONTACT_PHONE` (el número de Andrea).
+- **Contacto y redes:** `src/lib/constants/site.ts` (email, RRSS y `CONTACT_PHONE`, el número de Andrea). Ese número es **solo WhatsApp**: no se publica como enlace `tel:` ni como `telephone` en el JSON-LD (el `contactPoint` apunta a `wa.me`). `WHATSAPP_NUMBER` se deriva de `CONTACT_PHONE`.
 - **Formulario:** `src/lib/constants/contact.ts` + `src/lib/validation.ts` (los mensajes viven en el JSON).
 - **JSON-LD:** `src/lib/schema.ts`.
 - **Landings de servicio:** ids y slugs en `src/lib/constants/services.ts`; copy en `servicePages.items.<id>` de ambos JSON (meta, hero, definición citable, incluye, proceso, audiencia, FAQ, relacionados, CTA). Añadir una landing = id + slugs + copy en los dos JSON.
@@ -144,7 +144,7 @@ Para cambiar copias, casos o datos de contacto: **editar los JSON/constants**, n
 
 ## Asistente de IA (chat del sitio)
 
-- **Flujo:** `ChatLauncher` (en el layout de `(site)`) sustituye al botón flotante de WhatsApp; el panel se importa con `next/dynamic` solo al abrirlo (cero JS del chat en la carga inicial). Cualquier parte de la página lo abre con `useChatStore().openChat()`.
+- **Flujo:** `ChatLauncher` (en el layout de `(site)`) sustituye al botón flotante de WhatsApp; el panel se importa con `next/dynamic` solo al abrirlo (cero JS del chat en la carga inicial). Sus textos viven aparte, en `src/lib/i18n/chat/{es,en}.json`, para que viajen con el panel y no en el HTML de cada página; en `chat.*` de los JSON principales solo quedan los del botón. Cualquier parte de la página lo abre con `useChatStore().openChat()`.
 - **Servidor:** `src/app/api/chat/route.ts` (API Route: endpoint público con streaming). Modelo `claude-haiku-5-5`, `effort: low`. El conocimiento es `buildLlmsFullTxt()` + planes, metodología y bots (`lib/chat/prompt.ts`), en un bloque de sistema cacheado (1 h); el idioma de la página va después del punto de caché. Cambiar copy en los JSON actualiza el chat.
 - **Herramientas de UI (sin ejecución en servidor):** `ofrecer_andrea` → tarjeta con enlace a WhatsApp (Andrea) con un resumen prellenado; `mostrar_agenda` → `ChatBooking`, que reusa `getBookingSlots`/`bookCall`. La IA **nunca** reserva: la reserva exige que el usuario elija franja, rellene nombre/correo y marque el consentimiento.
 - **Límites:** 20 mensajes del usuario por conversación, 500 caracteres por mensaje, `max_tokens` 2048, Origin = Host, 8 peticiones/min por IP en memoria (segunda capa) y la regla de rate limit del Firewall de Vercel sobre `/api/chat` (primera capa). `proxy.ts` excluye `/api/`.

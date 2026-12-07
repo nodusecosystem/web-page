@@ -970,53 +970,7 @@
   "chat": {
     "launcherLabel": "Abrir el asistente de IA",
     "launcherTooltip": "¿Tienes preguntas? Pregúntale al asistente de IA",
-    "title": "Asistente de IA",
-    "subtitle": "NODUS ECOSYSTEM · responde al instante",
-    "closeLabel": "Cerrar el chat",
-    "greeting": "¡Hola! Soy el asistente de IA de NODUS ECOSYSTEM. Pregúntame por nuestros servicios, cómo trabajamos o nuestros planes. También puedo agendarte una llamada de diagnóstico gratuita.",
-    "suggestionsLabel": "Preguntas sugeridas",
-    "suggestions": [
-      "¿Qué servicios ofrecen?",
-      "¿Cómo funciona el plan mensual?",
-      "¿Pueden automatizar mi WhatsApp?",
-      "Quiero agendar una llamada"
-    ],
-    "inputLabel": "Escribe tu pregunta",
-    "inputPlaceholder": "Escribe tu pregunta…",
-    "send": "Enviar",
-    "typing": "El asistente está escribiendo…",
-    "error": "No pude responder en este momento. Inténtalo de nuevo o escríbele a Andrea por WhatsApp.",
-    "rateLimited": "Estás enviando mensajes muy rápido. Espera un momento e inténtalo de nuevo.",
-    "limitReached": "Llegaste al límite de mensajes de este chat. Para seguir, Andrea te atiende por WhatsApp.",
-    "disclaimer": "Respuestas generadas con IA. No compartas datos sensibles.",
-    "privacyLink": "Privacidad",
-    "andrea": {
-      "title": "Habla con Andrea, nuestra asistente de WhatsApp",
-      "text": "Te muestra en vivo cómo automatizamos la atención de un negocio por WhatsApp y te cotiza Nodus CRM.",
-      "button": "Abrir WhatsApp",
-      "message": "Hola Andrea, vengo del chat de la web de NODUS"
-    },
-    "booking": {
-      "title": "Agenda tu llamada de diagnóstico",
-      "detail": "1 hora · gratuita · Google Meet",
-      "timeZone": "Hora de Colombia (COT)",
-      "loading": "Buscando horarios libres…",
-      "empty": "No hay horarios libres en los próximos días. Escríbele a Andrea por WhatsApp y te buscamos uno.",
-      "error": "No pude consultar la agenda. Escríbele a Andrea por WhatsApp y lo agendamos.",
-      "nameLabel": "Nombre",
-      "emailLabel": "Correo",
-      "consentLabel": "Acepto el tratamiento de mis datos personales según la",
-      "consentLink": "política de privacidad",
-      "confirm": "Confirmar llamada",
-      "submitting": "Agendando…",
-      "change": "Cambiar horario",
-      "booked": "¡Listo! Agendamos tu llamada el {day} a las {time} (hora de Colombia). Te llegó la invitación de Google Meet a {email}.",
-      "taken": "Ese horario se acaba de ocupar. Elige otro, por favor.",
-      "failed": "No pude agendarla automáticamente. Escríbele a Andrea por WhatsApp y la cerramos.",
-      "nameTooShort": "Escribe tu nombre (mínimo {min} letras).",
-      "emailInvalid": "Escribe un correo válido.",
-      "consentRequired": "Debes aceptar el tratamiento de datos para agendar."
-    }
+    "closeLabel": "Cerrar el chat"
   },
   "scrollToTop": {
     "ariaLabel": "Volver al inicio"
@@ -1042,7 +996,7 @@
             {
               "items": [
                 "Correo electrónico: {email}",
-                "Teléfono y WhatsApp: {phone}",
+                "WhatsApp: {phone}",
                 "Horario de atención: lunes a viernes, de 9:00 a 18:00 (hora de Colombia)"
               ]
             },
@@ -1297,7 +1251,7 @@
         {
           "heading": "14. Contacto y autoridad de control",
           "blocks": [
-            "Responsable: NODUS ECOSYSTEM, Colombia. Correo para asuntos de privacidad, ejercicio de derechos y eliminación de datos: {email}. Teléfono y WhatsApp: {phone}.",
+            "Responsable: NODUS ECOSYSTEM, Colombia. Correo para asuntos de privacidad, ejercicio de derechos y eliminación de datos: {email}. WhatsApp: {phone}.",
             "Autoridad de control en Colombia: Superintendencia de Industria y Comercio (SIC), Carrera 13 n.º 27-00, Bogotá D.C., www.sic.gov.co, teléfono (601) 587 0000."
           ]
         }

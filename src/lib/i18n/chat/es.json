@@ -1,0 +1,48 @@
+{
+  "title": "Asistente de IA",
+  "subtitle": "NODUS ECOSYSTEM · responde al instante",
+  "greeting": "¡Hola! Soy el asistente de IA de NODUS ECOSYSTEM. Pregúntame por nuestros servicios, cómo trabajamos o nuestros planes. También puedo agendarte una llamada de diagnóstico gratuita.",
+  "suggestionsLabel": "Preguntas sugeridas",
+  "suggestions": [
+    "¿Qué servicios ofrecen?",
+    "¿Cómo funciona el plan mensual?",
+    "¿Pueden automatizar mi WhatsApp?",
+    "Quiero agendar una llamada"
+  ],
+  "inputLabel": "Escribe tu pregunta",
+  "inputPlaceholder": "Escribe tu pregunta…",
+  "send": "Enviar",
+  "typing": "El asistente está escribiendo…",
+  "error": "No pude responder en este momento. Inténtalo de nuevo o escríbele a Andrea por WhatsApp.",
+  "rateLimited": "Estás enviando mensajes muy rápido. Espera un momento e inténtalo de nuevo.",
+  "limitReached": "Llegaste al límite de mensajes de este chat. Para seguir, Andrea te atiende por WhatsApp.",
+  "disclaimer": "Respuestas generadas con IA. No compartas datos sensibles.",
+  "privacyLink": "Privacidad",
+  "andrea": {
+    "title": "Habla con Andrea, nuestra asistente de WhatsApp",
+    "text": "Te muestra en vivo cómo automatizamos la atención de un negocio por WhatsApp y te cotiza Nodus CRM.",
+    "button": "Abrir WhatsApp",
+    "message": "Hola Andrea, vengo del chat de la web de NODUS"
+  },
+  "booking": {
+    "title": "Agenda tu llamada de diagnóstico",
+    "detail": "1 hora · gratuita · Google Meet",
+    "timeZone": "Hora de Colombia (COT)",
+    "loading": "Buscando horarios libres…",
+    "empty": "No hay horarios libres en los próximos días. Escríbele a Andrea por WhatsApp y te buscamos uno.",
+    "error": "No pude consultar la agenda. Escríbele a Andrea por WhatsApp y lo agendamos.",
+    "nameLabel": "Nombre",
+    "emailLabel": "Correo",
+    "consentLabel": "Acepto el tratamiento de mis datos personales según la",
+    "consentLink": "política de privacidad",
+    "confirm": "Confirmar llamada",
+    "submitting": "Agendando…",
+    "change": "Cambiar horario",
+    "booked": "¡Listo! Agendamos tu llamada el {day} a las {time} (hora de Colombia). Te llegó la invitación de Google Meet a {email}.",
+    "taken": "Ese horario se acaba de ocupar. Elige otro, por favor.",
+    "failed": "No pude agendarla automáticamente. Escríbele a Andrea por WhatsApp y la cerramos.",
+    "nameTooShort": "Escribe tu nombre (mínimo {min} letras).",
+    "emailInvalid": "Escribe un correo válido.",
+    "consentRequired": "Debes aceptar el tratamiento de datos para agendar."
+  }
+}
