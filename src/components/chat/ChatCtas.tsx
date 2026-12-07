@@ -17,7 +17,7 @@ export function AndreaButton({
   href,
   placement,
   children,
-  variant = 'outline',
+  variant = 'ghost',
   size = 'lg',
 }: Readonly<AndreaButtonProps>) {
   return (
