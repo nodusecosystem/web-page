@@ -6,6 +6,7 @@ import { ChatBooking } from '@/components/chat/ChatBooking'
 import { chatStrings } from '@/components/chat/strings'
 import { DemoCardView } from '@/components/demo/DemoCards'
 import type { DemoId } from '@/lib/chat/demos/data'
+import { plainText } from '@/lib/chat/plain-text'
 import { MAX_MESSAGE_CHARS } from '@/lib/chat/protocol'
 import { useChat } from '@/lib/chat/use-chat'
 import { cn } from '@/lib/cn'
@@ -110,7 +111,7 @@ export function DemoChat({ bot, strings, locale, privacyHref, onChange }: Readon
         ) : null}
         {messages.map((message) => (
           <div key={message.id} className="flex flex-col gap-2.5">
-            {message.content ? <Bubble mine={message.role === 'user'}>{message.content}</Bubble> : null}
+            {message.content ? <Bubble mine={message.role === 'user'}>{plainText(message.content)}</Bubble> : null}
             {message.cards?.map((card, index) => (
               <DemoCardView
                 key={`${message.id}-${index}`}

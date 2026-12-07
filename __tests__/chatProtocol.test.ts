@@ -6,6 +6,7 @@ import {
   parseChatEvent,
   parseChatRequest,
 } from '@/lib/chat/protocol'
+import { plainText } from '@/lib/chat/plain-text'
 import { allowRequest, clientIp } from '@/lib/chat/rate-limit'
 import { toTurns } from '@/lib/chat/use-chat'
 
@@ -78,8 +79,8 @@ describe('toTurns', () => {
 describe('rate limit', () => {
   it('allows a burst and then blocks the same IP within the window', () => {
     const now = 1_000_000
-    const results = Array.from({ length: 10 }, () => allowRequest('203.0.113.7', now))
-    expect(results.filter(Boolean)).toHaveLength(8)
+    const results = Array.from({ length: 20 }, () => allowRequest('203.0.113.7', now))
+    expect(results.filter(Boolean)).toHaveLength(15)
     expect(allowRequest('203.0.113.7', now + 61_000)).toBe(true)
     expect(allowRequest('198.51.100.1', now)).toBe(true)
   })
@@ -87,5 +88,11 @@ describe('rate limit', () => {
   it('reads the client IP from the proxy headers', () => {
     expect(clientIp(new Headers({ 'x-forwarded-for': '203.0.113.7, 10.0.0.1' }))).toBe('203.0.113.7')
     expect(clientIp(new Headers({ 'x-real-ip': '198.51.100.1' }))).toBe('198.51.100.1')
+  })
+})
+
+describe('plainText', () => {
+  it('strips bold and headings but keeps the words', () => {
+    expect(plainText('El **lunes 7** a las 9:00\n## Precio\n__Total__')).toBe('El lunes 7 a las 9:00\nPrecio\nTotal')
   })
 })

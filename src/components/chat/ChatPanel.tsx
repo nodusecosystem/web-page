@@ -8,6 +8,7 @@ import { chatStrings } from '@/components/chat/strings'
 import type { ChatStrings, PanelMessage } from '@/components/chat/types'
 import { WhatsAppIcon } from '@/components/ui/social-icons'
 import { trackLead } from '@/lib/analytics'
+import { plainText } from '@/lib/chat/plain-text'
 import { MAX_MESSAGE_CHARS } from '@/lib/chat/protocol'
 import { useChat } from '@/lib/chat/use-chat'
 import { cn } from '@/lib/cn'
@@ -174,7 +175,7 @@ export function ChatPanel({ open, onClose, closeLabel, locale, privacyHref }: Re
         ) : null}
         {messages.map((message) => (
           <div key={message.id} className="flex flex-col gap-3">
-            {message.content ? <Bubble role={message.role}>{message.content}</Bubble> : null}
+            {message.content ? <Bubble role={message.role}>{plainText(message.content)}</Bubble> : null}
             {message.action === 'andrea' ? <AndreaCard strings={strings.andrea} summary={message.summary} /> : null}
             {message.action === 'demo' ? <DemoCard strings={strings.demo} href={localePath(locale, '/demo')} /> : null}
             {message.action === 'booking' ? (

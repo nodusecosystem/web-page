@@ -2,7 +2,7 @@
 // principal es la regla de rate limit del Firewall de Vercel sobre /api/chat.
 
 const WINDOW_MS = 60_000
-const MAX_REQUESTS = 8
+const MAX_REQUESTS = 15
 const MAX_TRACKED = 5_000
 
 const hits = new Map<string, number[]>()
