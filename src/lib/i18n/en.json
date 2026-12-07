@@ -120,7 +120,7 @@
   },
   "services": {
     "heading": "One team, four integrated fronts for your growth",
-    "subheading": "Four areas of expertise, one goal: measurable results. Choose what your business needs today and scale whenever you want.",
+    "subheading": "Four areas of expertise integrated into a single monthly plan, with one goal: measurable results.",
     "ctaLink": "Request information",
     "items": [
       {
@@ -522,7 +522,7 @@
     },
     "details": {
       "heading": "Four services, one monthly plan",
-      "subheading": "Each of these four services can be hired independently or combined, according to what your business needs today.",
+      "subheading": "The four services make up a single, all-in-one monthly plan: they aren't hired separately, because they work together as one ecosystem.",
       "includesTitle": "What's included",
       "deliverablesTitle": "Plan deliverables"
     }
@@ -1907,7 +1907,7 @@
           {
             "id": "pauta",
             "question": "Does SEO replace paid media?",
-            "answer": "No, they complement each other. Paid media brings immediate results while SEO builds a traffic channel that doesn't depend on daily spend. Many of our clients combine both."
+            "answer": "No, they complement each other. Paid media brings immediate results while SEO builds a traffic channel that doesn't depend on daily spend. That's why our monthly plan includes both."
           },
           {
             "id": "paises",
