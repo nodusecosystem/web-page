@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { PageTransition } from '@/components/animations/PageTransition'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { buildWhatsAppLink } from '@/lib/constants/site'
+import { localePath } from '@/lib/format'
 import { getDictionary, getLocale } from '@/lib/i18n/dictionaries'
 import { homeSchema } from '@/lib/schema'
 import { buildPageMetadata, samePath } from '@/lib/seo/metadata'
@@ -34,7 +35,7 @@ export default async function HomePage() {
       <ServicesHome />
       <Methodology />
       <SocialProof />
-      <BotsShowcase copy={dict.botsShowcase} placement="home_bots" />
+      <BotsShowcase copy={dict.botsShowcase} demoHref={localePath(locale, '/demo')} placement="home_bots" />
       <ContactForm
         strings={dict.contact.form}
         responseTime={dict.site.responseTime}

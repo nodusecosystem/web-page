@@ -1,6 +1,8 @@
 import { ScrollReveal } from '@/components/animations/ScrollReveal'
-import { AndreaButton, OpenChatButton } from '@/components/chat/ChatCtas'
+import { ArrowRight } from 'lucide-react'
+import { AndreaButton } from '@/components/chat/ChatCtas'
 import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
 import { ChatDemo } from '@/components/ui/ChatDemo'
 import { Container } from '@/components/ui/Container'
 import { Section } from '@/components/ui/Section'
@@ -9,12 +11,14 @@ import type { Dictionary } from '@/lib/i18n/dictionaries'
 
 type BotsShowcaseProps = {
   copy: Dictionary['botsShowcase']
+  /** Ruta de la página de demos (no está en el menú: solo se llega desde aquí y desde el chat). */
+  demoHref: string
   /** Origen del clic a WhatsApp en la analítica. */
   placement: string
 }
 
 /** Vitrina de los bots de WhatsApp construidos para clientes, con conversaciones de ejemplo. */
-export function BotsShowcase({ copy, placement }: Readonly<BotsShowcaseProps>) {
+export function BotsShowcase({ copy, demoHref, placement }: Readonly<BotsShowcaseProps>) {
   const labels = { online: copy.online, typing: copy.typing, replayLabel: copy.replayLabel }
 
   return (
@@ -37,7 +41,10 @@ export function BotsShowcase({ copy, placement }: Readonly<BotsShowcaseProps>) {
         <ScrollReveal className="mt-14 flex flex-col items-center gap-6 text-center">
           <p className="font-display text-xl font-bold">{copy.ctaText}</p>
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <OpenChatButton>{copy.ctaChat}</OpenChatButton>
+            <Button href={demoHref} size="lg">
+              {copy.ctaDemo}
+              <ArrowRight aria-hidden className="h-4 w-4" />
+            </Button>
             <AndreaButton href={buildWhatsAppLink(copy.andreaMessage)} placement={placement}>
               {copy.ctaAndrea}
             </AndreaButton>

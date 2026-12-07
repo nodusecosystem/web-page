@@ -82,6 +82,13 @@ describe('ChatPanel', () => {
     expect(decodeURIComponent(href)).toContain('Quiero automatizar mi WhatsApp')
   })
 
+  it('links to the bot demo page when the assistant offers it', async () => {
+    fetchMock.mockResolvedValue(streamResponse([{ type: 'action', action: 'demo' }]))
+    renderPanel()
+    ask('¿Puedo probar un bot?')
+    expect(await screen.findByRole('link', { name: strings.demo.button })).toHaveAttribute('href', '/es/demo')
+  })
+
   it('books the discovery call inside the chat', async () => {
     getBookingSlotsMock.mockResolvedValue({ ok: true, slots: ['2026-12-10T14:00:00.000Z'] })
     bookCallMock.mockResolvedValue({ status: 'booked' })

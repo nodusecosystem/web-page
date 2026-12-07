@@ -1,3 +1,4 @@
+import type { DemoCard } from '@/lib/chat/demos/cards'
 import type { ChatAction } from '@/lib/chat/protocol'
 import type chatEs from '@/lib/i18n/chat/es.json'
 import type { Dictionary } from '@/lib/i18n/dictionaries'
@@ -14,4 +15,5 @@ export type PanelMessage = {
   content: string
   action?: ChatAction
   summary?: string
+  cards?: DemoCard[]
 }

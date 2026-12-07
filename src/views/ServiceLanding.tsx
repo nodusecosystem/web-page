@@ -286,7 +286,7 @@ export async function ServiceLanding({ id, breadcrumbs }: Readonly<ServiceLandin
       <Definition page={page} platform={id === 'crm-arm' ? crmPlatform : undefined} />
       <Includes page={page} heading={common.includesHeading} />
       <Process page={page} heading={common.processHeading} />
-      {id === 'automatizacion-ia' ? <BotsShowcase copy={dict.botsShowcase} placement="service_bots" /> : null}
+      {id === 'automatizacion-ia' ? <BotsShowcase copy={dict.botsShowcase} demoHref={localePath(locale, '/demo')} placement="service_bots" /> : null}
       <Audience page={page} heading={common.audienceHeading} />
       <RelatedServices ids={page.related.filter(isServicePageId)} dict={dict} locale={locale} />
     </>

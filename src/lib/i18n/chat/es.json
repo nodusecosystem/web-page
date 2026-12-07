@@ -44,5 +44,10 @@
     "nameTooShort": "Escribe tu nombre (mínimo {min} letras).",
     "emailInvalid": "Escribe un correo válido.",
     "consentRequired": "Debes aceptar el tratamiento de datos para agendar."
+  },
+  "demo": {
+    "title": "Prueba un bot de demo",
+    "text": "Elige tienda online, marca personal con agenda o empresa de servicios y chatea con el bot como si fueras su cliente.",
+    "button": "Probar la demo"
   }
 }

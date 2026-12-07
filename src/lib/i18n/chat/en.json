@@ -44,5 +44,10 @@
     "nameTooShort": "Enter your name (at least {min} letters).",
     "emailInvalid": "Enter a valid email.",
     "consentRequired": "You must accept the data processing terms to book."
+  },
+  "demo": {
+    "title": "Try a demo bot",
+    "text": "Pick an online store, a personal brand with booking or a services company, and chat with the bot as if you were a customer.",
+    "button": "Try the demo"
   }
 }

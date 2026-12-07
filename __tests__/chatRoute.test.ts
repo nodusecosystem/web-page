@@ -98,6 +98,37 @@ describe('POST /api/chat', () => {
     expect(params.messages).toEqual(VALID.messages)
   })
 
+  it('runs demo tools on the server, shows their cards and lets the bot continue', async () => {
+    streamMock
+      .mockReturnValueOnce(
+        fakeStream([{ type: 'content_block_delta', delta: { type: 'text_delta', text: 'Mira estos:' } }], {
+          stop_reason: 'tool_use',
+          content: [{ type: 'tool_use', id: 'tu_1', name: 'buscar_productos', input: { consulta: 'tenis' } }],
+        }),
+      )
+      .mockReturnValueOnce(
+        fakeStream([{ type: 'content_block_delta', delta: { type: 'text_delta', text: '¿Qué talla usas?' } }], {
+          stop_reason: 'end_turn',
+          content: [],
+        }),
+      )
+    const { POST } = await import('@/app/api/chat/route')
+    const events = await readEvents(await POST(request({ ...VALID, bot: 'tienda' })))
+
+    expect(events).toEqual([
+      { type: 'text', text: 'Mira estos:' },
+      { type: 'card', card: expect.objectContaining({ kind: 'products' }) },
+      { type: 'text', text: '\n\n' },
+      { type: 'text', text: '¿Qué talla usas?' },
+    ])
+    const [second] = streamMock.mock.calls[1] as [{ system: { text: string }[]; messages: { role: string; content: unknown }[] }]
+    expect(second.system[0].text).toMatch(/Aurora Store/)
+    expect(second.messages.at(-1)).toMatchObject({
+      role: 'user',
+      content: [expect.objectContaining({ type: 'tool_result', tool_use_id: 'tu_1' })],
+    })
+  })
+
   it('reports a refusal as an error event', async () => {
     streamMock.mockReturnValue(fakeStream([], { stop_reason: 'refusal', content: [] }))
     const { POST } = await import('@/app/api/chat/route')

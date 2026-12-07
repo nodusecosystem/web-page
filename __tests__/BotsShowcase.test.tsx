@@ -1,7 +1,6 @@
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ChatDemo } from '@/components/ui/ChatDemo'
-import { useChatStore } from '@/lib/chat/chat-store'
 import { buildWhatsAppLink, WHATSAPP_NUMBER } from '@/lib/constants/site'
 import esDict from '@/lib/i18n/es.json'
 import { BotsShowcase } from '@/views/BotsShowcase'
@@ -23,7 +22,7 @@ class ViewportObserver {
 
 describe('BotsShowcase', () => {
   it('presents the three bots as sample conversations', () => {
-    render(<BotsShowcase copy={copy} placement="home_bots" />)
+    render(<BotsShowcase copy={copy} demoHref="/es/demo" placement="home_bots" />)
 
     expect(screen.getByRole('heading', { level: 2, name: copy.heading })).toBeInTheDocument()
     expect(screen.getAllByText(copy.exampleLabel)).toHaveLength(3)
@@ -32,17 +31,15 @@ describe('BotsShowcase', () => {
     }
   })
 
-  it('links to Andrea on WhatsApp and opens the AI chat', () => {
-    render(<BotsShowcase copy={copy} placement="home_bots" />)
+  it('links to Andrea on WhatsApp and to the bot demo', () => {
+    render(<BotsShowcase copy={copy} demoHref="/es/demo" placement="home_bots" />)
 
     const andrea = screen.getByRole('link', { name: copy.ctaAndrea })
     expect(andrea).toHaveAttribute('href', buildWhatsAppLink(copy.andreaMessage))
     expect(andrea.getAttribute('href')).toContain(`wa.me/${WHATSAPP_NUMBER}`)
     expect(andrea).toHaveAttribute('target', '_blank')
 
-    useChatStore.setState({ open: false })
-    fireEvent.click(screen.getByRole('button', { name: copy.ctaChat }))
-    expect(useChatStore.getState().open).toBe(true)
+    expect(screen.getByRole('link', { name: copy.ctaDemo })).toHaveAttribute('href', '/es/demo')
   })
 })
 

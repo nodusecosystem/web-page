@@ -25,6 +25,8 @@ type ChatBookingProps = {
   privacyHref: string
   /** Contexto de la conversación para el equipo (va en la reserva del CRM). */
   context: string
+  /** Origen del agendamiento en la analítica. */
+  placement?: string
 }
 
 const dayLabel = (locale: string, instant: string) =>
@@ -135,7 +137,7 @@ function Field({
 }
 
 /** Agendador compacto dentro del chat: franjas libres del CRM + nombre, correo y consentimiento. */
-export function ChatBooking({ strings, locale, privacyHref, context }: Readonly<ChatBookingProps>) {
+export function ChatBooking({ strings, locale, privacyHref, context, placement = 'ai_chat' }: Readonly<ChatBookingProps>) {
   const { state, reload } = useSlots()
   const [selected, setSelected] = useState<string | null>(null)
   const [name, setName] = useState('')
@@ -160,7 +162,7 @@ export function ChatBooking({ strings, locale, privacyHref, context }: Readonly<
       locale,
     }).catch(() => ({ status: 'failed' as const }))
     setOutcome(result.status)
-    if (result.status === 'booked') trackLead('call', { placement: 'ai_chat' })
+    if (result.status === 'booked') trackLead('call', { placement })
     if (result.status === 'taken') {
       setSelected(null)
       reload()

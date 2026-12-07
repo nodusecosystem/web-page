@@ -2,8 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { PanelMessage } from '@/components/chat/types'
+import type { DemoCard } from '@/lib/chat/demos/cards'
+import type { DemoId } from '@/lib/chat/demos/data'
 import {
   CHAT_ENDPOINT,
+  MAX_ASSISTANT_CHARS,
   MAX_USER_MESSAGES,
   parseChatEvent,
   type ChatErrorCode,
@@ -14,14 +17,42 @@ import {
 const ACTION_NOTES = {
   andrea: '(Mostré el botón para hablar con Andrea por WhatsApp)',
   booking: '(Mostré el agendador de la llamada de diagnóstico)',
+  demo: '(Mostré el botón para probar las demos de bots)',
 } as const
+
+/** Lo que mostraron las tarjetas, en texto, para que el modelo lo recuerde en el siguiente turno. */
+function cardNote(card: DemoCard): string {
+  switch (card.kind) {
+    case 'products':
+      return `Productos: ${card.items.map((item) => `${item.id} ${item.name} ${item.price}`).join('; ')}`
+    case 'shipping':
+      return `Envío a ${card.city}: ${card.cost} (${card.days})`
+    case 'order':
+      return `Pedido creado: total ${card.total}`
+    case 'slots':
+      return `Horarios: ${card.days.flatMap((day) => day.slots.map((slot) => `${day.label} ${slot.time}=${slot.start}`)).join('; ')}`
+    case 'quote':
+      return `Cotización ${card.service}: ${card.min}-${card.max}, calificado ${String(card.qualified)}`
+    case 'booked':
+      return `Agendado: ${card.service}, ${card.when}`
+    case 'lead':
+      return `Lead registrado: ${card.name}`
+  }
+}
+
+function replyText(message: PanelMessage): string {
+  const notes = (message.cards ?? []).map(cardNote)
+  if (message.action) notes.push(ACTION_NOTES[message.action])
+  const note = notes.length > 0 ? `\n(${notes.join(' | ')})` : ''
+  return `${message.content.trim()}${note}`.trim().slice(0, MAX_ASSISTANT_CHARS)
+}
 
 /** Historial para la API: pares completos usuario/asistente, sin respuestas fallidas. */
 export function toTurns(messages: readonly PanelMessage[]): ChatTurn[] {
   const turns: ChatTurn[] = []
   for (let index = 0; index + 1 < messages.length; index += 2) {
     const [user, assistant] = [messages[index], messages[index + 1]]
-    const reply = assistant.content.trim() || (assistant.action ? ACTION_NOTES[assistant.action] : '')
+    const reply = replyText(assistant)
     if (!reply) continue
     turns.push({ role: 'user', content: user.content }, { role: 'assistant', content: reply })
   }
@@ -31,6 +62,7 @@ export function toTurns(messages: readonly PanelMessage[]): ChatTurn[] {
 function applyEvent(message: PanelMessage, event: ChatEvent): PanelMessage {
   if (event.type === 'text') return { ...message, content: message.content + event.text }
   if (event.type === 'action') return { ...message, action: event.action, summary: event.summary }
+  if (event.type === 'card') return { ...message, cards: [...(message.cards ?? []), event.card] }
   return message
 }
 
@@ -40,7 +72,7 @@ async function readError(response: Response): Promise<ChatErrorCode> {
   return event?.type === 'error' ? event.code : 'failed'
 }
 
-export function useChat(locale: string) {
+export function useChat(locale: string, bot?: DemoId) {
   const [messages, setMessages] = useState<PanelMessage[]>([])
   const [streaming, setStreaming] = useState(false)
   const [error, setError] = useState<ChatErrorCode | null>(null)
@@ -75,7 +107,7 @@ export function useChat(locale: string) {
         const response = await fetch(CHAT_ENDPOINT, {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ locale, messages: history }),
+          body: JSON.stringify({ locale, messages: history, bot }),
           signal: controller.current.signal,
         })
         if (!response.ok || !response.body) {
@@ -103,7 +135,7 @@ export function useChat(locale: string) {
         setStreaming(false)
       }
     },
-    [limitReached, locale, messages, streaming],
+    [bot, limitReached, locale, messages, streaming],
   )
 
   return { messages, streaming, error, limitReached, send }

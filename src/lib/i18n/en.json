@@ -339,7 +339,7 @@
     "typing": "typing…",
     "replayLabel": "Replay {name}'s conversation",
     "ctaText": "Want to see how it would work for your business?",
-    "ctaChat": "Try the website chat",
+    "ctaDemo": "Try a demo",
     "ctaAndrea": "Talk to Andrea on WhatsApp",
     "andreaMessage": "Hi Andrea, I want to see how to automate my business's WhatsApp",
     "items": [
@@ -898,6 +898,94 @@
       "description": "Your answers reached Nodus. We review them within 24h and write back with the plan and any missing questions."
     }
   },
+  "demo": {
+    "hero": {
+      "eyebrow": "Interactive demo",
+      "title": "Try an AI bot for your business",
+      "subheading": "Pick a type of business and message the bot as if you were a customer: ask, get a quote, book and leave your details, just like on WhatsApp.",
+      "note": "Fictional businesses: use test data. Nothing is stored."
+    },
+    "pickerHeading": "Which bot do you want to try?",
+    "pick": "Try it",
+    "bots": [
+      {
+        "id": "tienda",
+        "emoji": "🛍️",
+        "name": "Online store",
+        "business": "Aurora Store · fashion and home",
+        "description": "Finds products, calculates shipping and closes the order.",
+        "botName": "Lía",
+        "greeting": "Hi! 👋 I'm Lía from Aurora Store. What are you looking for today?",
+        "suggestions": [
+          "I'm looking for sneakers",
+          "How much is shipping to Cali?",
+          "I want something as a gift"
+        ]
+      },
+      {
+        "id": "agenda",
+        "emoji": "📅",
+        "name": "Personal brand with booking",
+        "business": "Valentina Ríos · personal brand mentor",
+        "description": "Presents services, finds open slots and books the appointment.",
+        "botName": "Sofi",
+        "greeting": "Hi! ✨ I'm Sofi, Valentina Ríos's assistant. Can I tell you how she can help?",
+        "suggestions": [
+          "What services do you offer?",
+          "I want to book a mentoring session",
+          "What times are open this week?"
+        ]
+      },
+      {
+        "id": "servicios",
+        "emoji": "🏢",
+        "name": "Services company",
+        "business": "Orbe Servicios · B2B solutions",
+        "description": "Understands the need, quotes a range and books the meeting.",
+        "botName": "Tomás",
+        "greeting": "Hi! I'm Tomás from Orbe Servicios. What does your company need?",
+        "suggestions": [
+          "I need custom software",
+          "How much is a consulting project?",
+          "I want to train my team"
+        ]
+      }
+    ],
+    "chat": {
+      "change": "Change bot",
+      "inputLabel": "Type your message",
+      "inputPlaceholder": "Write as if you were the customer…",
+      "send": "Send",
+      "online": "online",
+      "typing": "typing…",
+      "error": "The bot couldn't answer. Please try again.",
+      "rateLimited": "You're sending messages too fast. Wait a moment.",
+      "limitReached": "You've reached this demo's message limit. Liked it? Message Andrea and we'll build yours.",
+      "suggestionsLabel": "Suggested messages"
+    },
+    "cards": {
+      "free": "Free",
+      "shipping": "Shipping to {city}",
+      "order": "Order summary",
+      "shippingLine": "Shipping",
+      "total": "Total",
+      "slots": "Open time slots",
+      "slotsHint": "Tap a time to pick it",
+      "quote": "Estimated quote",
+      "weeks": "{min} to {max} weeks",
+      "qualified": "Budget qualified",
+      "notQualified": "Budget below the minimum",
+      "booked": "Appointment confirmed",
+      "lead": "How this lead lands in your CRM (ARM)",
+      "stage": "Stage",
+      "pickSlot": "I'd like {day} at {time}"
+    },
+    "cta": {
+      "text": "Want a bot like this for your business?",
+      "button": "Talk to Andrea",
+      "message": "Hi Andrea, I tried the bot demo and I want one for my business"
+    }
+  },
   "faq": {
     "heading": "Frequently asked questions",
     "subheading": "Everything you need to know about the monthly plan, the investment, the guarantee and the ownership of your digital assets.",
@@ -1342,6 +1430,10 @@
     "onboarding": {
       "title": "Client onboarding",
       "description": "Private onboarding form: your brand, your website and your automation."
+    },
+    "demo": {
+      "title": "AI WhatsApp bot demo",
+      "description": "Try AI bots for an online store, a personal brand with booking and a services company: they quote, book and capture leads like on WhatsApp."
     }
   },
   "error": {

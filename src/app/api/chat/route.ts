@@ -1,5 +1,8 @@
 import Anthropic from '@anthropic-ai/sdk'
-import { CHAT_TOOLS, TOOL_ANDREA, TOOL_BOOKING, buildSystem } from '@/lib/chat/prompt'
+import type { DemoId, DemoLocale } from '@/lib/chat/demos/data'
+import { buildDemoSystem } from '@/lib/chat/demos/prompts'
+import { DEMO_TOOLS, runDemoTool } from '@/lib/chat/demos/tools'
+import { CHAT_TOOLS, TOOL_ANDREA, TOOL_BOOKING, TOOL_DEMO, buildSystem } from '@/lib/chat/prompt'
 import {
   MAX_SUMMARY_CHARS,
   parseChatRequest,
@@ -7,6 +10,7 @@ import {
   type ChatEvent,
 } from '@/lib/chat/protocol'
 import { allowRequest, clientIp } from '@/lib/chat/rate-limit'
+import { runConversation, type ToolHandler } from '@/lib/chat/run-conversation'
 
 const MODEL = 'claude-haiku-5-5'
 const MAX_TOKENS = 2048
@@ -36,8 +40,9 @@ function isSameOrigin(request: Request): boolean {
   }
 }
 
-function toolEvent(block: Anthropic.ToolUseBlock): ChatEvent | null {
+function assistantAction(block: Anthropic.ToolUseBlock): ChatEvent | null {
   if (block.name === TOOL_BOOKING) return { type: 'action', action: 'booking' }
+  if (block.name === TOOL_DEMO) return { type: 'action', action: 'demo' }
   if (block.name !== TOOL_ANDREA) return null
   const input: unknown = block.input
   const summary =
@@ -46,6 +51,27 @@ function toolEvent(block: Anthropic.ToolUseBlock): ChatEvent | null {
       : undefined
   return { type: 'action', action: 'andrea', summary: summary || undefined }
 }
+
+/** Asistente de la web: sus herramientas son acciones de UI y terminan el turno. */
+const assistantTools: ToolHandler = (block) => {
+  const action = assistantAction(block)
+  return { events: action ? [action] : [] }
+}
+
+/**
+ * Demos: las herramientas se ejecutan con datos ficticios y el modelo sigue con su resultado.
+ * El cierre no vende: abre el agendador real de NODUS.
+ */
+const demoTools =
+  (demo: DemoId, locale: DemoLocale): ToolHandler =>
+  (block) => {
+    const outcome = runDemoTool(demo, block.name, block.input, locale)
+    const cards: ChatEvent[] = outcome.cards.map((card) => ({ type: 'card', card }))
+    return {
+      events: outcome.closing ? [...cards, { type: 'action', action: 'booking' }] : cards,
+      result: { type: 'tool_result', tool_use_id: block.id, content: outcome.content, is_error: outcome.isError },
+    }
+  }
 
 export async function POST(request: Request): Promise<Response> {
   if (!isSameOrigin(request)) return errorResponse('failed', 403)
@@ -57,37 +83,30 @@ export async function POST(request: Request): Promise<Response> {
   const anthropic = getClient()
   if (!anthropic) return errorResponse('failed', 503)
 
-  const stream = anthropic.messages.stream(
-    {
-      model: MODEL,
-      max_tokens: MAX_TOKENS,
-      output_config: { effort: 'low' },
-      system: buildSystem(parsed.locale === 'en' ? 'en' : 'es'),
-      tools: CHAT_TOOLS,
-      messages: parsed.messages,
-    },
-    { signal: request.signal },
-  )
+  const locale: DemoLocale = parsed.locale === 'en' ? 'en' : 'es'
+  const { bot } = parsed
+  const abort = new AbortController()
+  request.signal.addEventListener('abort', () => abort.abort())
 
   const body = new ReadableStream<Uint8Array>({
     async start(controller) {
       try {
-        for await (const event of stream) {
-          if (event.type === 'content_block_delta' && event.delta.type === 'text_delta') {
-            controller.enqueue(line({ type: 'text', text: event.delta.text }))
-          }
-        }
-        const message = await stream.finalMessage()
-        if (message.stop_reason === 'refusal') {
-          controller.enqueue(line({ type: 'error', code: 'failed' }))
-        } else if (message.stop_reason !== 'max_tokens') {
-          for (const block of message.content) {
-            const action = block.type === 'tool_use' ? toolEvent(block) : null
-            if (action) controller.enqueue(line(action))
-          }
-        }
+        await runConversation({
+          client: anthropic,
+          params: {
+            model: MODEL,
+            max_tokens: MAX_TOKENS,
+            output_config: { effort: 'low' },
+            system: bot ? buildDemoSystem(bot, locale) : buildSystem(locale),
+            tools: bot ? DEMO_TOOLS[bot] : CHAT_TOOLS,
+          },
+          messages: parsed.messages,
+          signal: abort.signal,
+          emit: (event) => controller.enqueue(line(event)),
+          onToolUse: bot ? demoTools(bot, locale) : assistantTools,
+        })
       } catch (error) {
-        if (!request.signal.aborted) {
+        if (!abort.signal.aborted) {
           console.error('[chat]', error instanceof Anthropic.APIError ? `${error.status} ${error.message}` : error)
           controller.enqueue(line({ type: 'error', code: 'failed' }))
         }
@@ -96,7 +115,7 @@ export async function POST(request: Request): Promise<Response> {
       }
     },
     cancel() {
-      stream.abort()
+      abort.abort()
     },
   })
 

@@ -339,7 +339,7 @@
     "typing": "escribiendo…",
     "replayLabel": "Repetir la conversación de {name}",
     "ctaText": "¿Quieres ver cómo funcionaría en tu negocio?",
-    "ctaChat": "Probar el chat de la web",
+    "ctaDemo": "Probar una demo",
     "ctaAndrea": "Hablar con Andrea por WhatsApp",
     "andreaMessage": "Hola Andrea, quiero ver cómo automatizar el WhatsApp de mi negocio",
     "items": [
@@ -897,6 +897,94 @@
       "description": "Tus respuestas llegaron a Nodus. Las revisamos en 24h y te escribimos con el plan y las preguntas que falten."
     }
   },
+  "demo": {
+    "hero": {
+      "eyebrow": "Demo interactiva",
+      "title": "Prueba un bot de IA para tu negocio",
+      "subheading": "Elige un tipo de negocio y escríbele al bot como si fueras su cliente: consulta, cotiza, agenda y deja tus datos, igual que por WhatsApp.",
+      "note": "Negocios ficticios: usa datos de prueba. Nada se guarda."
+    },
+    "pickerHeading": "¿Qué bot quieres probar?",
+    "pick": "Probar",
+    "bots": [
+      {
+        "id": "tienda",
+        "emoji": "🛍️",
+        "name": "Tienda online",
+        "business": "Aurora Store · moda y hogar",
+        "description": "Busca productos, calcula el envío y cierra el pedido.",
+        "botName": "Lía",
+        "greeting": "¡Hola! 👋 Soy Lía, de Aurora Store. ¿Qué estás buscando hoy?",
+        "suggestions": [
+          "Busco unos tenis",
+          "¿Cuánto cuesta el envío a Cali?",
+          "Quiero algo para regalar"
+        ]
+      },
+      {
+        "id": "agenda",
+        "emoji": "📅",
+        "name": "Marca personal con agenda",
+        "business": "Valentina Ríos · mentora de marca personal",
+        "description": "Presenta servicios, busca horarios y agenda la cita.",
+        "botName": "Sofi",
+        "greeting": "¡Hola! ✨ Soy Sofi, asistente de Valentina Ríos. ¿Te cuento cómo puede ayudarte?",
+        "suggestions": [
+          "¿Qué servicios tienen?",
+          "Quiero agendar una mentoría",
+          "¿Qué horarios hay esta semana?"
+        ]
+      },
+      {
+        "id": "servicios",
+        "emoji": "🏢",
+        "name": "Empresa de servicios",
+        "business": "Orbe Servicios · soluciones B2B",
+        "description": "Entiende la necesidad, cotiza un rango y agenda la reunión.",
+        "botName": "Tomás",
+        "greeting": "¡Hola! Soy Tomás, de Orbe Servicios. ¿Qué necesita tu empresa?",
+        "suggestions": [
+          "Necesito un software a la medida",
+          "¿Cuánto cuesta una consultoría?",
+          "Quiero capacitar a mi equipo"
+        ]
+      }
+    ],
+    "chat": {
+      "change": "Cambiar de bot",
+      "inputLabel": "Escribe tu mensaje",
+      "inputPlaceholder": "Escribe como si fueras el cliente…",
+      "send": "Enviar",
+      "online": "en línea",
+      "typing": "escribiendo…",
+      "error": "El bot no pudo responder. Inténtalo de nuevo.",
+      "rateLimited": "Estás enviando mensajes muy rápido. Espera un momento.",
+      "limitReached": "Llegaste al límite de mensajes de esta demo. ¿Te gustó? Escríbele a Andrea y armamos el tuyo.",
+      "suggestionsLabel": "Mensajes sugeridos"
+    },
+    "cards": {
+      "free": "Gratis",
+      "shipping": "Envío a {city}",
+      "order": "Resumen del pedido",
+      "shippingLine": "Envío",
+      "total": "Total",
+      "slots": "Horarios disponibles",
+      "slotsHint": "Toca un horario para elegirlo",
+      "quote": "Cotización estimada",
+      "weeks": "{min} a {max} semanas",
+      "qualified": "Presupuesto calificado",
+      "notQualified": "Presupuesto por debajo del mínimo",
+      "booked": "Cita confirmada",
+      "lead": "Así llega este lead a tu CRM (ARM)",
+      "stage": "Etapa",
+      "pickSlot": "Quiero el {day} a las {time}"
+    },
+    "cta": {
+      "text": "¿Quieres un bot así para tu negocio?",
+      "button": "Hablar con Andrea",
+      "message": "Hola Andrea, probé la demo de bots y quiero uno para mi negocio"
+    }
+  },
   "faq": {
     "heading": "Preguntas frecuentes",
     "subheading": "Todo lo que necesitas saber sobre el plan mensual, la inversión, la garantía y la propiedad de tus activos digitales.",
@@ -1341,6 +1429,10 @@
     "onboarding": {
       "title": "Onboarding del cliente",
       "description": "Formulario privado de onboarding: tu marca, tu web y tu automatización."
+    },
+    "demo": {
+      "title": "Demo de bots de IA para WhatsApp",
+      "description": "Prueba bots de IA para tienda online, marca personal con agenda y empresa de servicios: cotizan, agendan y captan datos como en WhatsApp."
     }
   },
   "error": {

@@ -1,9 +1,10 @@
 'use client'
 
-import { Send, Sparkles, X } from 'lucide-react'
+import { Bot, Send, Sparkles, X } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useRef, useState, type KeyboardEvent, type SubmitEvent } from 'react'
 import { ChatBooking } from '@/components/chat/ChatBooking'
+import { chatStrings } from '@/components/chat/strings'
 import type { ChatStrings, PanelMessage } from '@/components/chat/types'
 import { WhatsAppIcon } from '@/components/ui/social-icons'
 import { trackLead } from '@/lib/analytics'
@@ -11,10 +12,7 @@ import { MAX_MESSAGE_CHARS } from '@/lib/chat/protocol'
 import { useChat } from '@/lib/chat/use-chat'
 import { cn } from '@/lib/cn'
 import { buildWhatsAppLink } from '@/lib/constants/site'
-import chatEn from '@/lib/i18n/chat/en.json'
-import chatEs from '@/lib/i18n/chat/es.json'
-
-const CHAT_STRINGS: Record<'es' | 'en', ChatStrings> = { es: chatEs, en: chatEn }
+import { localePath } from '@/lib/format'
 
 type ChatPanelProps = {
   open: boolean
@@ -59,6 +57,22 @@ function AndreaCard({ strings, summary }: Readonly<{ strings: ChatStrings['andre
   )
 }
 
+function DemoCard({ strings, href }: Readonly<{ strings: ChatStrings['demo']; href: string }>) {
+  return (
+    <div className="flex flex-col gap-2 rounded-2xl border border-dark/10 bg-white p-4">
+      <p className="text-sm font-bold text-dark">{strings.title}</p>
+      <p className="text-xs leading-relaxed text-dark/70">{strings.text}</p>
+      <Link
+        href={href}
+        className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-teal-light text-sm font-semibold text-dark transition-colors hover:bg-dark hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-light"
+      >
+        <Bot aria-hidden className="h-4 w-4" />
+        {strings.button}
+      </Link>
+    </div>
+  )
+}
+
 function TypingDots({ label }: Readonly<{ label: string }>) {
   return (
     <div role="status" aria-label={label} className="flex w-fit gap-1 self-start rounded-2xl bg-teal-light/15 px-4 py-3">
@@ -82,7 +96,7 @@ const conversationContext = (messages: readonly PanelMessage[]) =>
     .join('\n')
 
 export function ChatPanel({ open, onClose, closeLabel, locale, privacyHref }: Readonly<ChatPanelProps>) {
-  const strings = CHAT_STRINGS[locale === 'en' ? 'en' : 'es']
+  const strings = chatStrings(locale)
   const { messages, streaming, error, limitReached, send } = useChat(locale)
   const [draft, setDraft] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
@@ -162,6 +176,7 @@ export function ChatPanel({ open, onClose, closeLabel, locale, privacyHref }: Re
           <div key={message.id} className="flex flex-col gap-3">
             {message.content ? <Bubble role={message.role}>{message.content}</Bubble> : null}
             {message.action === 'andrea' ? <AndreaCard strings={strings.andrea} summary={message.summary} /> : null}
+            {message.action === 'demo' ? <DemoCard strings={strings.demo} href={localePath(locale, '/demo')} /> : null}
             {message.action === 'booking' ? (
               <ChatBooking
                 strings={strings.booking}
