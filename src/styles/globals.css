@@ -81,6 +81,13 @@
   ::selection {
     @apply bg-teal-light/30 text-dark;
   }
+
+  /* Tailwind v4 deja los botones con cursor por defecto: todo lo clicable lleva mano. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary {
+    cursor: pointer;
+  }
 }
 
 @utility text-gradient-brand {
