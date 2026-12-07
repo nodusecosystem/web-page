@@ -12,7 +12,7 @@
       "100% client ownership: ad accounts, code (Next.js), CRM databases and automations from day one.",
       "Results model: business metrics (CPA, ROAS, qualified leads) instead of vanity metrics.",
       "Coverage: Latin America and North America, with communication in Spanish and English.",
-      "ARM (Automatic Relationship Management): the NODUS concept for a self-updating CRM; a unified WhatsApp, Instagram and Telegram inbox, an automated pipeline, calendar and the Mar-IA AI assistant, built on the Nodus CRM platform.",
+      "Nodus CRM is more than a CRM: it's an ARM (Automatic Relationship Management), a fully automated CRM; a unified WhatsApp, Instagram and Telegram inbox, an automated pipeline, calendar and the Mar-IA AI assistant. The software can be purchased on its own, without the services plan; it has no fixed price and is quoted on WhatsApp.",
       "Operating base: Colombia (remote-first); business hours Monday to Friday, 09:00 to 18:00 (Colombia time)."
     ]
   },
@@ -522,7 +522,7 @@
     },
     "details": {
       "heading": "Four services, one monthly plan",
-      "subheading": "The four services make up a single, all-in-one monthly plan: they aren't hired separately, because they work together as one ecosystem.",
+      "subheading": "The four services make up a single, all-in-one monthly plan: they aren't hired separately, because they work together as one ecosystem. The only exception is the Nodus CRM software, our ARM, which can also be purchased on its own.",
       "includesTitle": "What's included",
       "deliverablesTitle": "Plan deliverables"
     }
@@ -993,7 +993,7 @@
     "privacyLink": "Privacy",
     "andrea": {
       "title": "Talk to Andrea, our WhatsApp assistant",
-      "text": "She shows you live how we automate a business's WhatsApp customer service.",
+      "text": "She shows you live how we automate a business's WhatsApp customer service and quotes Nodus CRM for you.",
       "button": "Open WhatsApp",
       "message": "Hi Andrea, I'm coming from the NODUS website chat"
     },
@@ -1412,8 +1412,10 @@
       "landingLinksLabel": "Learn more:"
     },
     "crmPlatform": {
-      "heading": "Nodus CRM: the platform behind ARM",
-      "text": "We implement ARM on Nodus CRM, our own platform, or on the CRM your company already uses, such as GoHighLevel or Zoho. Access to Nodus CRM is by invitation and is activated as part of your NODUS plan.",
+      "heading": "Nodus CRM: more than a CRM, an ARM",
+      "text": "Nodus CRM is our own platform: a fully automated CRM. It's included in the NODUS monthly plan, and you can also get just the software, without our services. There's no fixed price: get a quote on WhatsApp.",
+      "quoteLabel": "Get a Nodus CRM quote on WhatsApp",
+      "quoteMessage": "Hi Andrea, I want a quote for the Nodus CRM (ARM) software",
       "linkLabel": "Explore Nodus CRM"
     },
     "items": {
@@ -1728,9 +1730,9 @@
         "serviceType": "CRM implementation with automation and artificial intelligence (ARM)",
         "metaTitle": "AI-Powered CRM with WhatsApp (ARM)",
         "metaDescription": "ARM (Automatic Relationship Management): a CRM with a WhatsApp inbox, an automated sales pipeline and an AI assistant for companies across the Americas.",
-        "titleStart": "CRM with automation",
-        "titleAccent": "and artificial intelligence",
-        "intro": "We implement ARM, our way of taking the CRM one step further: a system where your company's conversations, leads, calendar and follow-up organize themselves, and an AI assistant helps you decide what to do next.",
+        "titleStart": "More than a CRM:",
+        "titleAccent": "a fully automated ARM",
+        "intro": "Nodus CRM is more than a CRM: it's an ARM (Automatic Relationship Management), a fully automated CRM where your company's conversations, leads, calendar and follow-up organize themselves, and an AI assistant helps you decide what to do next.",
         "definition": {
           "heading": "What is ARM (Automatic Relationship Management)?",
           "paragraphs": [
@@ -1796,6 +1798,11 @@
             "id": "crm-vs-arm",
             "question": "What's the difference between a CRM and an ARM?",
             "answer": "A CRM stores your customer information and depends on your team to keep it updated. An ARM (Automatic Relationship Management) automates that work: it receives messages, qualifies prospects, moves them through the pipeline, books meetings and sends reminders on its own, with AI that helps you prioritize."
+          },
+          {
+            "id": "solo-software",
+            "question": "Can I get just the Nodus CRM software?",
+            "answer": "Yes. Nodus CRM, our ARM, can be purchased on its own, without the NODUS services plan. There's no fixed price: message us on WhatsApp and we'll quote it for your operation."
           },
           {
             "id": "cambiar-crm",

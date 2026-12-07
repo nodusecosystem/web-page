@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import { CRM_URL } from '@/lib/constants/site'
+import { buildWhatsAppLink, CRM_URL } from '@/lib/constants/site'
 import { SERVICE_PAGE_IDS, servicePagePath } from '@/lib/constants/services'
 import esDict from '@/lib/i18n/es.json'
 import { ServiceLanding } from '@/views/ServiceLanding'
@@ -47,6 +47,8 @@ describe('ServiceLanding', () => {
   it('shows the Nodus CRM platform link only on the CRM/ARM landing', async () => {
     const { unmount } = render(await ServiceLanding({ id: 'crm-arm', breadcrumbs: breadcrumbsFor('crm-arm') }))
     expect(screen.getByRole('link', { name: esDict.servicePages.crmPlatform.linkLabel })).toHaveAttribute('href', CRM_URL)
+    const quote = screen.getByRole('link', { name: esDict.servicePages.crmPlatform.quoteLabel })
+    expect(quote).toHaveAttribute('href', buildWhatsAppLink(esDict.servicePages.crmPlatform.quoteMessage))
     unmount()
 
     render(await ServiceLanding({ id: 'desarrollo-web', breadcrumbs: breadcrumbsFor('desarrollo-web') }))

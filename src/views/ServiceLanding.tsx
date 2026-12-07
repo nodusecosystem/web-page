@@ -1,6 +1,7 @@
 import { ArrowRight, Check, ChevronRight, ExternalLink } from 'lucide-react'
 import Link from 'next/link'
 import { AnimatedHeading } from '@/components/animations/AnimatedHeading'
+import { AndreaButton } from '@/components/chat/ChatCtas'
 import { HeroBackground } from '@/components/animations/HeroBackground'
 import { ScrollReveal } from '@/components/animations/ScrollReveal'
 import { Button } from '@/components/ui/Button'
@@ -13,7 +14,7 @@ import {
   servicePagePath,
   type ServicePageId,
 } from '@/lib/constants/services'
-import { CRM_URL } from '@/lib/constants/site'
+import { buildWhatsAppLink, CRM_URL } from '@/lib/constants/site'
 import { localePath } from '@/lib/format'
 import { getDictionary, getLocale, type Dictionary, type Locale } from '@/lib/i18n/dictionaries'
 import type { Breadcrumb } from '@/lib/seo/breadcrumbs'
@@ -117,6 +118,14 @@ function Definition({ page, platform }: Readonly<{ page: ServicePage; platform?:
             <Card variant="glass" className="flex flex-col gap-4">
               <h3 className="font-display text-xl font-bold">{platform.heading}</h3>
               <p className="text-sm leading-relaxed text-white/80">{platform.text}</p>
+              <AndreaButton
+                href={buildWhatsAppLink(platform.quoteMessage)}
+                placement="crm_quote"
+                variant="solid"
+                size="md"
+              >
+                {platform.quoteLabel}
+              </AndreaButton>
               <a
                 href={CRM_URL}
                 target="_blank"
