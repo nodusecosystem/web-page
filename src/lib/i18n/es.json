@@ -731,7 +731,7 @@
     "fields": {
       "nombreContacto": { "label": "Nombre y apellido", "placeholder": "Ej: Johan Bedoya" },
       "emailContacto": { "label": "Email", "placeholder": "tu@empresa.com" },
-      "telefonoContacto": { "label": "WhatsApp", "placeholder": "+57 310 6769289" },
+      "telefonoContacto": { "label": "WhatsApp", "placeholder": "+57 300 1234567" },
       "marca": { "label": "Nombre legal y marca comercial", "placeholder": "Ej: Inversiones Nodus S.A.S. → Nodus Ecosystem" },
       "frase": { "label": "En una frase: ¿qué haces por tus clientes?", "placeholder": "Ej: Ayudamos a empresas a conseguir clientes con pauta y automatización" },
       "web": { "label": "Página web y redes principales", "placeholder": "Ej: nodusecosystem.com — IG @tu_marca" },

@@ -732,7 +732,7 @@
     "fields": {
       "nombreContacto": { "label": "Full name", "placeholder": "E.g.: Jane Smith" },
       "emailContacto": { "label": "Email", "placeholder": "you@company.com" },
-      "telefonoContacto": { "label": "WhatsApp", "placeholder": "+57 310 6769289" },
+      "telefonoContacto": { "label": "WhatsApp", "placeholder": "+57 300 1234567" },
       "marca": { "label": "Legal name and commercial brand", "placeholder": "E.g.: Nodus Investments LLC → Nodus Ecosystem" },
       "frase": { "label": "In one sentence: what do you do for clients?", "placeholder": "E.g.: We help companies win clients with ads and automation" },
       "web": { "label": "Website and main socials", "placeholder": "E.g.: nodusecosystem.com — IG @your_brand" },

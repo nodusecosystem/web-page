@@ -300,7 +300,7 @@ _Sin estos accesos no podemos construir. Lo sensible se comparte en la reunión,
 |---|---|---|---|---|
 | `nombreContacto` | Ej: Johan Bedoya | — | E.g.: Jane Smith | — |
 | `emailContacto` | tu@empresa.com | — | you@company.com | — |
-| `telefonoContacto` | +57 310 6769289 | — | +57 310 6769289 | — |
+| `telefonoContacto` | +57 300 1234567 | — | +57 300 1234567 | — |
 | `marca` | Ej: Inversiones Nodus S.A.S. → Nodus Ecosystem | — | E.g.: Nodus Investments LLC → Nodus Ecosystem | — |
 | `frase` | Ej: Ayudamos a empresas a conseguir clientes con pauta y automatización | — | E.g.: We help companies win clients with ads and automation | — |
 | `web` | Ej: nodusecosystem.com — IG @tu_marca | — | E.g.: nodusecosystem.com — IG @your_brand | — |
