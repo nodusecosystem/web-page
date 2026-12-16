@@ -2,7 +2,7 @@ import { render, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics'
 import { GA_MEASUREMENT_ID } from '@/lib/constants/site'
-import { INTERNAL_TRAFFIC_STORAGE_KEY } from '@/lib/consent'
+import { CONSENT_STORAGE_KEY, INTERNAL_TRAFFIC_STORAGE_KEY, OPT_IN_REGIONS } from '@/lib/consent'
 
 const getInjectedScripts = (strategy = 'afterInteractive'): HTMLScriptElement[] =>
   Array.from(document.body.querySelectorAll(`script[data-nscript="${strategy}"]`))
@@ -59,6 +59,17 @@ describe('GoogleAnalytics', () => {
       const calls = dataLayer.map((entry) => Array.from(entry as ArrayLike<unknown>))
       return { calls, storage }
     }
+
+    const ads = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }
+    const consentDefaults = (stored?: Record<string, string>) =>
+      run('', stored).calls.filter((call) => call[0] === 'consent').map((call) => call[2])
+
+    expect(consentDefaults()).toEqual([
+      { analytics_storage: 'denied', ...ads, region: [...OPT_IN_REGIONS] },
+      { analytics_storage: 'granted', ...ads },
+    ])
+    expect(consentDefaults({ [CONSENT_STORAGE_KEY]: 'denied' })).toEqual([{ analytics_storage: 'denied', ...ads }])
+    expect(consentDefaults({ [CONSENT_STORAGE_KEY]: 'granted' })).toEqual([{ analytics_storage: 'granted', ...ads }])
 
     expect(run('').calls.find((call) => call[0] === 'config')?.[2]).toEqual({})
     const optIn = run('?traffic_type=internal')

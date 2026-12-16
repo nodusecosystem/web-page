@@ -1065,8 +1065,8 @@
     "ariaLabel": "Back to top"
   },
   "cookieConsent": {
-    "ariaLabel": "Cookie notice",
-    "message": "We use first- and third-party cookies to analyze traffic and improve your experience. Learn more in our",
+    "ariaLabel": "Cookie preferences",
+    "message": "We use Google Analytics cookies to measure, in aggregate, how the site is used. We don’t use advertising cookies. You can accept or reject them at any time. Learn more in our",
     "policyLabel": "cookie policy",
     "accept": "Accept",
     "reject": "Reject",
@@ -1208,7 +1208,7 @@
                 "The Site’s AI assistant: the questions you type in the chat. We do not store the history: it is sent to the AI provider only to generate each answer and disappears when you close or reload the page. If you book a call from the chat, we record your name, your email and the booked slot, along with your latest chat messages as context for the call.",
                 "WhatsApp: if you message us from the Site, we receive your phone number, your profile name and the content of the conversation. You are served by Andrea, our AI-powered virtual assistant.",
                 "Onboarding form (clients only): the company and contact details you provide when starting a contracted service, such as your brand, website, channels and team.",
-                "Browsing data: only if you accept analytics cookies, Google Analytics collects information about your visit (pages viewed, duration, device, browser, approximate location and traffic source) linked to a pseudonymous identifier. See the Cookie policy for details."
+                "Browsing data: unless you reject analytics cookies (or, if you visit from the European Economic Area, the United Kingdom or Switzerland, only if you accept them), Google Analytics collects information about your visit (pages viewed, duration, device, browser, approximate location and traffic source) linked to a pseudonymous identifier. See the Cookie policy for details."
               ]
             },
             "We do not request sensitive data or data from minors. If you share third-party data with us (for example, about your team during onboarding), you confirm that you have their permission to do so."
@@ -1224,7 +1224,7 @@
                 "Handling the conversations you start via WhatsApp or email.",
                 "Answering your questions about NODUS and its services through the Site’s AI assistant.",
                 "Delivering contracted services: we use onboarding data to set up your brand, website, campaigns and automations.",
-                "Measuring and improving the Site with aggregated usage statistics, only if you accept analytics cookies.",
+                "Measuring and improving the Site with aggregated usage statistics, unless you reject analytics cookies.",
                 "Complying with legal, accounting and tax obligations and responding to requests from competent authorities."
               ]
             },
@@ -1234,7 +1234,7 @@
         {
           "heading": "5. Authorization",
           "blocks": [
-            "By ticking the consent box on the contact form, you give your prior, express and informed authorization for us to process your data under this policy. If you contact us via WhatsApp or email, authorization is given through that unequivocal conduct, as provided by Decree 1377 of 2013. Analytics cookies are only enabled if you accept them in the cookie banner.",
+            "By ticking the consent box on the contact form, you give your prior, express and informed authorization for us to process your data under this policy. If you contact us via WhatsApp or email, authorization is given through that unequivocal conduct, as provided by Decree 1377 of 2013. Analytics cookies are governed by the Cookie policy: you can reject them at any time from “Cookie preferences” in the footer.",
             "Onboarding data is also processed to perform the service agreement signed with NODUS.",
             "You may revoke your authorization at any time (section 10), without retroactive effect and provided there is no legal or contractual duty to keep the data."
           ]
@@ -1248,7 +1248,7 @@
                 "Vercel: Site hosting and server technical logs.",
                 "Anthropic: the artificial intelligence model (Claude) that generates the Site assistant’s answers from your chat messages; under its commercial terms, it does not use that data to train its models.",
                 "EmailJS: delivering contact form messages to our inbox.",
-                "Google: Google Analytics (only with your consent), and Google Calendar and Google Meet to create the video call and send the invitation.",
+                "Google: Google Analytics (unless you reject analytics cookies), and Google Calendar and Google Meet to create the video call and send the invitation.",
                 "Nodus CRM, our in-house platform hosted on Supabase and Vercel: recording call bookings and sales follow-up.",
                 "n8n: the automation tool we use to receive and organize onboarding forms.",
                 "WhatsApp (Meta Platforms): the messaging channel if you choose to write to us on WhatsApp. Meta also processes that data under its own policies."
@@ -1348,7 +1348,7 @@
     },
     "cookies": {
       "title": "Cookie policy",
-      "description": "Which cookies and similar technologies the NODUS ECOSYSTEM website uses, what they are for and how you can accept, reject or withdraw your consent.",
+      "description": "Which cookies and similar technologies the NODUS ECOSYSTEM website uses, what they are for and how you can reject or accept them.",
       "lastUpdated": "Last updated: {date}",
       "sections": [
         {
@@ -1363,7 +1363,7 @@
             "These are essential for the Site to work and remember your choices. They do not require your consent, do not identify you and are not shared with third parties:",
             {
               "items": [
-                "nodus-cookie-consent (local storage, first party): stores whether you accepted or rejected analytics cookies so we don’t ask again. It is kept until you clear it or change your choice.",
+                "nodus-cookie-consent (local storage, first party): stores whether you accepted or rejected analytics cookies from “Cookie preferences”, so your choice is respected. It is kept until you clear it or change your choice.",
                 "nodus-onboarding-draft (local storage, first party; client onboarding form only): saves your draft when you click “Save draft” so you don’t lose your work. It is removed when you submit or discard the form.",
                 "nodus-internal-traffic (local storage, first party; NODUS team only): flags internal visits so they are excluded from statistics."
               ]
@@ -1371,16 +1371,16 @@
           ]
         },
         {
-          "heading": "3. Analytics cookies (require your consent)",
+          "heading": "3. Analytics cookies",
           "blocks": [
-            "We use Google Analytics 4, a Google service, to understand in aggregate how the Site is used (pages visited, time on site, device, traffic source and approximate location) and to improve it. They are only set if you accept them:",
+            "We use Google Analytics 4, a Google service, to understand in aggregate how the Site is used (pages visited, time on site, device, traffic source and approximate location) and to improve it. They are set when you visit the Site and you can reject them at any time (section 6). If you visit from the European Economic Area, the United Kingdom or Switzerland, they are only set if you accept them:",
             {
               "items": [
                 "_ga (third party, Google): distinguishes visitors with a random identifier. Duration: 2 years.",
                 "{gaCookie} (third party, Google): keeps the session state. Duration: 2 years."
               ]
             },
-            "We use Google Consent Mode v2. Until you accept, or if you reject, Google Analytics sets no cookies and uses no identifiers: it can only receive cookieless signals (for example, that a page was viewed), which Google uses to estimate aggregated statistics. Google Analytics does not store your IP address. Google may process this data in the United States under its privacy policy (policies.google.com/privacy)."
+            "We use Google Consent Mode v2, with Google’s advertising features always turned off. If you reject analytics cookies (or, from the European Economic Area, the United Kingdom or Switzerland, until you accept them), Google Analytics sets no cookies and uses no identifiers: it can only receive cookieless signals (for example, that a page was viewed), which Google uses to estimate aggregated statistics. Google Analytics does not store your IP address. Google may process this data in the United States under its privacy policy (policies.google.com/privacy)."
           ]
         },
         {
@@ -1396,10 +1396,10 @@
           ]
         },
         {
-          "heading": "6. How to accept, reject or withdraw consent",
+          "heading": "6. How to reject or accept analytics cookies",
           "blocks": [
-            "On your first visit we show a banner to accept or reject analytics cookies. Rejecting is as easy as accepting and does not limit your use of the Site. You can change your choice at any time with the “Cookie preferences” button in the footer.",
-            "You can also block or delete cookies and local storage from your browser’s privacy settings (Chrome, Safari, Firefox, Edge and others), or install the Google Analytics opt-out browser add-on (tools.google.com/dlpage/gaoptout). If you block all cookies, the Site will show you the banner on every visit."
+            "With the “Cookie preferences” button in the footer you can reject or accept analytics cookies at any time. Rejecting them does not limit your use of the Site, and your choice is respected on future visits.",
+            "You can also block or delete cookies and local storage from your browser’s privacy settings (Chrome, Safari, Firefox, Edge and others), or install the Google Analytics opt-out browser add-on (tools.google.com/dlpage/gaoptout)."
           ]
         },
         {

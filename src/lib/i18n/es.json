@@ -1064,8 +1064,8 @@
     "ariaLabel": "Volver al inicio"
   },
   "cookieConsent": {
-    "ariaLabel": "Aviso de cookies",
-    "message": "Usamos cookies propias y de terceros para analizar el tráfico y mejorar tu experiencia. Más información en la",
+    "ariaLabel": "Preferencias de cookies",
+    "message": "Usamos cookies analíticas de Google Analytics para medir de forma agregada cómo se usa el sitio. No usamos cookies publicitarias. Puedes aceptarlas o rechazarlas cuando quieras. Más información en la",
     "policyLabel": "política de cookies",
     "accept": "Aceptar",
     "reject": "Rechazar",
@@ -1207,7 +1207,7 @@
                 "Asistente de IA del Sitio: las preguntas que escribes en el chat. No guardamos el historial: se envía al proveedor de IA solo para generar cada respuesta y desaparece al cerrar o recargar la página. Si agendas una llamada desde el chat, registramos tu nombre, tu correo y la franja reservada, junto con tus últimos mensajes del chat como contexto para la llamada.",
                 "WhatsApp: si nos escribes desde el Sitio, recibimos tu número de teléfono, tu nombre de perfil y el contenido de la conversación. Te atiende Andrea, nuestra asistente virtual con inteligencia artificial.",
                 "Formulario de onboarding (solo clientes): los datos de tu empresa y de contacto que nos facilitas al iniciar un servicio contratado, como tu marca, tu web, tus canales y tu equipo.",
-                "Datos de navegación: solo si aceptas las cookies analíticas, Google Analytics recoge información sobre tu visita (páginas vistas, duración, dispositivo, navegador, ubicación aproximada y origen del tráfico) asociada a un identificador seudónimo. Más detalle en la Política de cookies."
+                "Datos de navegación: salvo que rechaces las cookies analíticas (o, si nos visitas desde el Espacio Económico Europeo, el Reino Unido o Suiza, solo si las aceptas), Google Analytics recoge información sobre tu visita (páginas vistas, duración, dispositivo, navegador, ubicación aproximada y origen del tráfico) asociada a un identificador seudónimo. Más detalle en la Política de cookies."
               ]
             },
             "No solicitamos datos sensibles ni datos de menores de edad. Si nos facilitas datos de terceros (por ejemplo, de tu equipo en el onboarding), declaras que cuentas con su autorización para hacerlo."
@@ -1223,7 +1223,7 @@
                 "Atender las conversaciones que inicies por WhatsApp o por correo electrónico.",
                 "Responder con el asistente de IA del Sitio tus preguntas sobre NODUS y sus servicios.",
                 "Prestar los servicios contratados: con los datos del onboarding configuramos tu marca, tu web, tus campañas y tus automatizaciones.",
-                "Medir y mejorar el Sitio con estadísticas agregadas de uso, solo si aceptas las cookies analíticas.",
+                "Medir y mejorar el Sitio con estadísticas agregadas de uso, salvo que rechaces las cookies analíticas.",
                 "Cumplir obligaciones legales, contables y fiscales, y atender requerimientos de autoridades competentes."
               ]
             },
@@ -1233,7 +1233,7 @@
         {
           "heading": "5. Autorización",
           "blocks": [
-            "Al marcar la casilla de aceptación del formulario de contacto otorgas tu autorización previa, expresa e informada para que tratemos tus datos conforme a esta política. Si nos escribes por WhatsApp o por correo electrónico, la autorización se entiende otorgada mediante esa conducta inequívoca, conforme al Decreto 1377 de 2013. Las cookies analíticas solo se activan si las aceptas en el aviso de cookies.",
+            "Al marcar la casilla de aceptación del formulario de contacto otorgas tu autorización previa, expresa e informada para que tratemos tus datos conforme a esta política. Si nos escribes por WhatsApp o por correo electrónico, la autorización se entiende otorgada mediante esa conducta inequívoca, conforme al Decreto 1377 de 2013. Las cookies analíticas se rigen por la Política de cookies: puedes rechazarlas en cualquier momento desde «Preferencias de cookies», en el pie de página.",
             "Los datos del onboarding se tratan, además, para ejecutar el contrato de prestación de servicios suscrito con NODUS.",
             "Puedes revocar la autorización en cualquier momento (sección 10), sin efectos retroactivos y siempre que no exista un deber legal o contractual de conservar los datos."
           ]
@@ -1247,7 +1247,7 @@
                 "Vercel: alojamiento del Sitio y registros técnicos del servidor.",
                 "Anthropic: modelo de inteligencia artificial (Claude) que genera las respuestas del asistente del Sitio a partir de los mensajes del chat; según sus condiciones comerciales, no usa esos datos para entrenar sus modelos.",
                 "EmailJS: envío a nuestro correo de los mensajes del formulario de contacto.",
-                "Google: Google Analytics (solo con tu consentimiento) y Google Calendar y Google Meet para crear la videollamada y enviar la invitación.",
+                "Google: Google Analytics (salvo que rechaces las cookies analíticas) y Google Calendar y Google Meet para crear la videollamada y enviar la invitación.",
                 "Nodus CRM, nuestra plataforma interna alojada en Supabase y Vercel: registro de las reservas de llamada y seguimiento comercial.",
                 "n8n: herramienta de automatización con la que recibimos y organizamos los formularios de onboarding.",
                 "WhatsApp (Meta Platforms): canal de mensajería si decides escribirnos por WhatsApp. Meta trata esos datos también conforme a sus propias políticas."
@@ -1347,7 +1347,7 @@
     },
     "cookies": {
       "title": "Política de cookies",
-      "description": "Qué cookies y tecnologías similares usa el sitio de NODUS ECOSYSTEM, para qué sirven y cómo puedes aceptarlas, rechazarlas o retirar tu consentimiento.",
+      "description": "Qué cookies y tecnologías similares usa el sitio de NODUS ECOSYSTEM, para qué sirven y cómo puedes rechazarlas o aceptarlas.",
       "lastUpdated": "Última actualización: {date}",
       "sections": [
         {
@@ -1362,7 +1362,7 @@
             "Son imprescindibles para que el Sitio funcione y recuerde tus decisiones. No requieren tu consentimiento, no te identifican y no se comparten con terceros:",
             {
               "items": [
-                "nodus-cookie-consent (almacenamiento local, propia): guarda si aceptaste o rechazaste las cookies analíticas, para no volver a preguntarte. Se conserva hasta que la borres o cambies tu decisión.",
+                "nodus-cookie-consent (almacenamiento local, propia): guarda si aceptaste o rechazaste las cookies analíticas desde «Preferencias de cookies», para respetar tu decisión. Se conserva hasta que la borres o cambies tu decisión.",
                 "nodus-onboarding-draft (almacenamiento local, propia; solo en el formulario de onboarding de clientes): guarda el borrador cuando pulsas «Guardar borrador», para que no pierdas lo escrito. Se elimina al enviar o descartar el formulario.",
                 "nodus-internal-traffic (almacenamiento local, propia; solo para el equipo de NODUS): marca las visitas internas para excluirlas de las estadísticas."
               ]
@@ -1370,16 +1370,16 @@
           ]
         },
         {
-          "heading": "3. Cookies analíticas (requieren tu consentimiento)",
+          "heading": "3. Cookies analíticas",
           "blocks": [
-            "Usamos Google Analytics 4, un servicio de Google, para conocer de forma agregada cómo se usa el Sitio (páginas visitadas, tiempo de navegación, dispositivo, origen del tráfico y ubicación aproximada) y mejorarlo. Solo se instalan si las aceptas:",
+            "Usamos Google Analytics 4, un servicio de Google, para conocer de forma agregada cómo se usa el Sitio (páginas visitadas, tiempo de navegación, dispositivo, origen del tráfico y ubicación aproximada) y mejorarlo. Se instalan al visitar el Sitio y puedes rechazarlas en cualquier momento (sección 6). Si nos visitas desde el Espacio Económico Europeo, el Reino Unido o Suiza, solo se instalan si las aceptas:",
             {
               "items": [
                 "_ga (de terceros, Google): distingue a los visitantes con un identificador aleatorio. Duración: 2 años.",
                 "{gaCookie} (de terceros, Google): mantiene el estado de la sesión. Duración: 2 años."
               ]
             },
-            "Usamos el modo de consentimiento de Google (Consent Mode v2). Mientras no aceptes, o si rechazas, Google Analytics no instala cookies ni usa identificadores: solo puede recibir señales sin cookies (por ejemplo, que se vio una página), que Google usa para estimar estadísticas agregadas. Google Analytics no almacena tu dirección IP. Google puede tratar estos datos en Estados Unidos conforme a su política de privacidad (policies.google.com/privacy)."
+            "Usamos el modo de consentimiento de Google (Consent Mode v2), con las funciones publicitarias de Google siempre desactivadas. Si rechazas las cookies analíticas (o, desde el Espacio Económico Europeo, el Reino Unido o Suiza, mientras no las aceptes), Google Analytics no instala cookies ni usa identificadores: solo puede recibir señales sin cookies (por ejemplo, que se vio una página), que Google usa para estimar estadísticas agregadas. Google Analytics no almacena tu dirección IP. Google puede tratar estos datos en Estados Unidos conforme a su política de privacidad (policies.google.com/privacy)."
           ]
         },
         {
@@ -1395,10 +1395,10 @@
           ]
         },
         {
-          "heading": "6. Cómo aceptar, rechazar o retirar tu consentimiento",
+          "heading": "6. Cómo rechazar o aceptar las cookies analíticas",
           "blocks": [
-            "En tu primera visita te mostramos un aviso para aceptar o rechazar las cookies analíticas. Rechazar es tan sencillo como aceptar y no limita el uso del Sitio. Puedes cambiar tu decisión en cualquier momento con el botón «Preferencias de cookies» del pie de página.",
-            "También puedes bloquear o borrar las cookies y el almacenamiento local desde los ajustes de privacidad de tu navegador (Chrome, Safari, Firefox, Edge y otros), o instalar el complemento de inhabilitación de Google Analytics (tools.google.com/dlpage/gaoptout). Si bloqueas todas las cookies, el Sitio volverá a mostrarte el aviso en cada visita."
+            "Con el botón «Preferencias de cookies» del pie de página puedes rechazar o aceptar las cookies analíticas en cualquier momento. Rechazarlas no limita el uso del Sitio y tu decisión se respeta en las siguientes visitas.",
+            "También puedes bloquear o borrar las cookies y el almacenamiento local desde los ajustes de privacidad de tu navegador (Chrome, Safari, Firefox, Edge y otros), o instalar el complemento de inhabilitación de Google Analytics (tools.google.com/dlpage/gaoptout)."
           ]
         },
         {

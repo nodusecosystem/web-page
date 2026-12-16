@@ -27,37 +27,38 @@ describe('CookieConsent', () => {
     window.localStorage.clear()
   })
 
-  it('shows the banner when no consent has been stored', () => {
-    render(<CookieConsent strings={strings} locale="es" />)
-    expect(getBanner()).toBeInTheDocument()
-  })
+  it('stays hidden on page load, with or without a stored choice', () => {
+    const { unmount } = render(<CookieConsent strings={strings} locale="es" />)
+    expect(getBanner()).not.toBeInTheDocument()
+    unmount()
 
-  it('stays hidden when consent was already stored', () => {
     window.localStorage.setItem(CONSENT_STORAGE_KEY, 'granted')
     render(<CookieConsent strings={strings} locale="es" />)
     expect(getBanner()).not.toBeInTheDocument()
   })
 
-  it('stores acceptance and updates Consent Mode', () => {
+  it('stores acceptance and grants analytics only, never advertising signals', () => {
     render(<CookieConsent strings={strings} locale="es" />)
+    act(() => openConsentBanner())
     fireEvent.click(screen.getByRole('button', { name: strings.accept }))
 
     expect(window.localStorage.getItem(CONSENT_STORAGE_KEY)).toBe('granted')
     expect(getDataLayer()).toContainEqual([
       'consent',
       'update',
-      expect.objectContaining({
+      {
         analytics_storage: 'granted',
-        ad_storage: 'granted',
-        ad_user_data: 'granted',
-        ad_personalization: 'granted',
-      }),
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+      },
     ])
     expect(getBanner()).not.toBeInTheDocument()
   })
 
   it('stores rejection and keeps every consent signal denied', () => {
     render(<CookieConsent strings={strings} locale="es" />)
+    act(() => openConsentBanner())
     fireEvent.click(screen.getByRole('button', { name: strings.reject }))
 
     expect(window.localStorage.getItem(CONSENT_STORAGE_KEY)).toBe('denied')
@@ -85,6 +86,7 @@ describe('CookieConsent', () => {
 
   it('links to the localized cookie policy', () => {
     render(<CookieConsent strings={strings} locale="en" />)
+    act(() => openConsentBanner())
     expect(screen.getByRole('link', { name: strings.policyLabel })).toHaveAttribute(
       'href',
       '/en/politica-de-cookies',

@@ -1,6 +1,14 @@
 import Script from 'next/script'
 import { GA_MEASUREMENT_ID } from '@/lib/constants/site'
-import { CONSENT_STORAGE_KEY, INTERNAL_TRAFFIC_STORAGE_KEY } from '@/lib/consent'
+import {
+  AD_SIGNALS_DENIED,
+  CONSENT_STORAGE_KEY,
+  INTERNAL_TRAFFIC_STORAGE_KEY,
+  OPT_IN_REGIONS,
+} from '@/lib/consent'
+
+const ads = JSON.stringify(AD_SIGNALS_DENIED)
+const optInRegions = JSON.stringify(OPT_IN_REGIONS)
 
 export function GoogleAnalytics() {
   if (process.env.NODE_ENV !== 'production') return null
@@ -16,19 +24,25 @@ export function GoogleAnalytics() {
       <Script id="ga4-init" strategy="afterInteractive">
         {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-var consent = 'denied';
-try {
-  if (window.localStorage.getItem('${CONSENT_STORAGE_KEY}') === 'granted') consent = 'granted';
-} catch (error) {
-  consent = 'denied';
+var ads = ${ads};
+function consentDefaults(analytics, region) {
+  var settings = { analytics_storage: analytics };
+  for (var key in ads) settings[key] = ads[key];
+  if (region) settings.region = region;
+  return settings;
 }
-gtag('consent', 'default', {
-  analytics_storage: consent,
-  ad_storage: consent,
-  ad_user_data: consent,
-  ad_personalization: consent,
-  wait_for_update: 500
-});
+var stored = null;
+try {
+  stored = window.localStorage.getItem('${CONSENT_STORAGE_KEY}');
+} catch (error) {
+  stored = null;
+}
+if (stored === 'granted' || stored === 'denied') {
+  gtag('consent', 'default', consentDefaults(stored));
+} else {
+  gtag('consent', 'default', consentDefaults('denied', ${optInRegions}));
+  gtag('consent', 'default', consentDefaults('granted'));
+}
 var internal = false;
 try {
   var flag = new URLSearchParams(window.location.search).get('traffic_type');

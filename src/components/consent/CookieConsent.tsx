@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import {
   OPEN_CONSENT_EVENT,
-  readStoredConsent,
   storeConsent,
   updateAnalyticsConsent,
   type ConsentValue,
@@ -28,9 +27,6 @@ export function CookieConsent({ strings, locale }: Readonly<CookieConsentProps>)
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setIsVisible(readStoredConsent() === null)
-
     const handleOpen = () => setIsVisible(true)
     window.addEventListener(OPEN_CONSENT_EVENT, handleOpen)
     return () => window.removeEventListener(OPEN_CONSENT_EVENT, handleOpen)
